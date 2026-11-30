@@ -1,0 +1,10 @@
+# OJS Runtime Cache & Local Config
+/cache/
+!/cache/.htaccess
+/config.inc.php
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+*.log
+*.orig

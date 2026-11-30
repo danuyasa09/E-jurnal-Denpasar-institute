@@ -1,0 +1,740 @@
+{**
+ * templates/frontend/pages/indexSite.tpl
+ *
+ * Custom Denpasar Institute E-Journal Portal Layout
+ * Redesigned to match Figma UI mockup
+ *}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{$pageTitleTranslated|default:"E-Journal Denpasar Institute | Portal Resmi Jurnal Ilmiah"}</title>
+	<meta name="description" content="Portal Resmi Jurnal Ilmiah & Publikasi Akademik Denpasar Institute. Dikelola oleh akademisi, peneliti, dan mahasiswa seluruh Indonesia.">
+	
+	<!-- Favicon -->
+	<link rel="icon" type="image/png" href="{$baseUrl}/public/site/images/logo-di.png">
+	
+	<!-- Fonts & Icons -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+	
+	<!-- Custom Portal Stylesheet -->
+	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=1.0.3" type="text/css">
+</head>
+<body class="di-portal-body">
+
+	<!-- 1. TOPBAR -->
+	<div class="di-topbar">
+		<div class="di-container di-topbar-inner">
+			<div class="di-topbar-left">
+				<span class="di-topbar-item">
+					<i class="fas fa-map-marker-alt"></i> Denpasar, Bali Indonesia
+				</span>
+				<span class="di-topbar-divider">|</span>
+				<a href="mailto:info@denpasarinstitute.id" class="di-topbar-item">
+					<i class="fas fa-envelope"></i> info@denpasarinstitute.id
+				</a>
+			</div>
+			<div class="di-topbar-right">
+				<a href="{url page="login"}" class="di-portal-link">
+					<i class="fas fa-user-circle"></i> Portal Anggota
+				</a>
+				<div class="di-social-links">
+					<a href="https://facebook.com/denpasarinstitute" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+					<a href="https://instagram.com/denpasarinstitute" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
+					<a href="https://youtube.com/@denpasarinstitute" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fab fa-youtube"></i></a>
+					<a href="https://linkedin.com/company/denpasarinstitute" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- 2. NAVBAR -->
+	<header class="di-navbar">
+		<div class="di-container di-navbar-inner">
+			<a href="{$baseUrl}" class="di-brand">
+				<img src="{$baseUrl}/public/site/images/logo-di.png" alt="Denpasar Institute" class="di-brand-logo">
+				<div class="di-brand-text">
+					<span class="di-brand-title">Denpasar Institute</span>
+					<span class="di-brand-sub">Research & Innovation</span>
+				</div>
+			</a>
+
+			<ul class="di-nav-menu">
+				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Beranda</a></li>
+				<li class="di-nav-item active"><a href="#daftar-jurnal">Daftar Jurnal</a></li>
+				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Prosiding</a></li>
+				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Book Chapter</a></li>
+				<li class="di-nav-item di-nav-dropdown" id="navManajemen">
+					<a href="javascript:void(0);" onclick="toggleNavDropdown(event)">
+						<span>Jurnal Manajemen</span>
+						<i class="fas fa-chevron-down" style="font-size: 10px;"></i>
+					</a>
+					<ul class="di-dropdown-menu">
+						<li>
+							<a href="#editor-reviewer" onclick="jumpToTeam('editor')">
+								<i class="fas fa-user-tie"></i> Editor
+							</a>
+						</li>
+						<li>
+							<a href="#editor-reviewer" onclick="jumpToTeam('reviewer')">
+								<i class="fas fa-user-check"></i> Reviewer
+							</a>
+						</li>
+					</ul>
+				</li>
+			</ul>
+
+			<div class="di-nav-right">
+				<div class="di-lang-select" title="Pilih Bahasa">
+					<span style="font-size: 16px;">🇮🇩</span>
+					<span>Indonesia</span>
+					<i class="fas fa-chevron-down" style="font-size: 10px; margin-left: 2px;"></i>
+				</div>
+				<button class="di-btn-cari" onclick="focusSearch()">
+					<span>Cari Jurnal</span>
+					<i class="fas fa-search"></i>
+				</button>
+			</div>
+		</div>
+	</header>
+
+	<!-- 3. HERO SECTION -->
+	<section class="di-hero">
+		<div class="di-hero-overlay"></div>
+		<div class="di-container di-hero-inner">
+			<!-- Hero Left -->
+			<div class="di-hero-left">
+				<div class="di-badge-academic">
+					<i class="fas fa-book-open"></i> PORTAL AKADEMIK
+				</div>
+				<h1 class="di-hero-title">
+					E-Journal<br>Denpasar Institute
+				</h1>
+				<p class="di-hero-subtitle">
+					Portal Resmi Jurnal Ilmiah & Publikasi Akademik Denpasar Institute
+				</p>
+				<div class="di-hero-actions">
+					<a href="#daftar-jurnal" class="di-btn-white">
+						<i class="fas fa-book-reader"></i> Jelajahi Jurnal
+					</a>
+					<a href="{url page="user" op="register"}" class="di-btn-yellow">
+						<i class="fas fa-paper-plane"></i> Kirim Naskah
+					</a>
+				</div>
+				<div class="di-hero-note">
+					<i class="fas fa-check-circle" style="color: var(--di-gold); margin-right: 4px;"></i>
+					Dikelola oleh akademisi, peneliti, dan mahasiswa seluruh Indonesia.
+				</div>
+			</div>
+
+			<!-- Hero Right: JURNAL UNGGULAN -->
+			<div class="di-hero-right">
+				<div class="di-featured-card" id="featuredJournalCard">
+					<div class="di-featured-header">
+						<i class="fas fa-star"></i> JURNAL UNGGULAN
+					</div>
+					<div class="di-featured-content">
+						<div class="di-featured-cover">
+							<img id="featCover" src="{$baseUrl}/public/site/images/featured-cover.jpg" alt="Cover Jurnal Unggulan">
+						</div>
+						<div class="di-featured-details">
+							<h3 class="di-featured-title" id="featTitle">Jurnal Hukum Prasada</h3>
+							<div class="di-featured-meta" id="featMeta">
+								<div><strong>Abbrev. :</strong> <span id="featAbbr">JHP</span></div>
+								<div><strong>E-ISSN :</strong> <span id="featEissn">2548-4524</span></div>
+								<div><strong>P-ISSN :</strong> <span id="featPissn">2337-795X</span></div>
+							</div>
+							<div class="di-featured-desc" id="featDesc">
+								Journal title Initials Frequency DOI Print ISSN Online ISSN Editor-in-chief Publisher Indexing : Jurnal Hukum Prasada...
+							</div>
+							<div class="di-featured-actions">
+								<a href="#" id="featBtnVisit" class="di-btn-outline-sm">
+									Kunjungi <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
+								</a>
+								<a href="{url page="user" op="register"}" id="featBtnSubmit" class="di-btn-red-sm">
+									Kirim Naskah
+								</a>
+							</div>
+						</div>
+					</div>
+					<div class="di-featured-nav">
+						<button class="di-featured-arrow" onclick="prevFeatured()" title="Sebelumnya">
+							<i class="fas fa-chevron-left"></i>
+						</button>
+						<div class="di-featured-dots" id="featDots">
+							<span class="di-featured-dot active" onclick="setFeatured(0)"></span>
+							<span class="di-featured-dot" onclick="setFeatured(1)"></span>
+							<span class="di-featured-dot" onclick="setFeatured(2)"></span>
+							<span class="di-featured-dot" onclick="setFeatured(3)"></span>
+							<span class="di-featured-dot" onclick="setFeatured(4)"></span>
+						</div>
+						<button class="di-featured-arrow" onclick="nextFeatured()" title="Selanjutnya">
+							<i class="fas fa-chevron-right"></i>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- 4. SEARCH & FILTER CARD -->
+	<div class="di-container di-filter-section" id="daftar-jurnal">
+		<div class="di-filter-card">
+			<div class="di-search-box">
+				<i class="fas fa-search di-search-icon"></i>
+				<input type="text" id="journalSearchInput" class="di-search-input" placeholder="Cari jurnal berdasarkan judul, singkatan, atau ISSN..." onkeyup="filterJournals()">
+			</div>
+			<div class="di-category-row">
+				<span class="di-category-label">Kategori:</span>
+				<button class="di-pill active" onclick="setCategory('all', this)">Semua Bidang</button>
+				<button class="di-pill" onclick="setCategory('lain', this)">Lain-lain</button>
+				<button class="di-pill" onclick="setCategory('ekonomi', this)">Ekonomi & Bisnis</button>
+				<button class="di-pill" onclick="setCategory('hukum', this)">Ilmu Hukum</button>
+				<button class="di-pill" onclick="setCategory('sosial', this)">Sosial & Politik</button>
+				<button class="di-pill" onclick="setCategory('kesehatan', this)">Kedokteran & Kesehatan</button>
+				<button class="di-pill" onclick="setCategory('teknik', this)">Teknik & Sains</button>
+				<button class="di-filter-more" onclick="focusSearch()">
+					<i class="fas fa-sliders-h"></i> Filter Lanjutan
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- 5. JOURNAL CARDS GRID -->
+	<main class="di-container di-journals-section">
+		<div class="di-journals-info">
+			Menampilkan <span id="lblCountShown">1-8</span> dari <span id="lblCountTotal">{$journals|@count}</span> jurnal.
+		</div>
+
+		<div class="di-journals-grid" id="journalsGrid">
+			{foreach from=$journals item=journal}
+				{capture assign="url"}{url journal=$journal->getPath()}{/capture}
+				{assign var="thumb" value=$journal->getLocalizedData('journalThumbnail')}
+				{assign var="desc" value=$journal->getLocalizedDescription()|strip_tags}
+				{assign var="acronym" value=$journal->getLocalizedData('acronym')}
+				{assign var="onlineIssn" value=$journal->getData('onlineIssn')}
+				{assign var="pathLower" value=$journal->getPath()|lower}
+
+				{* Assign category based on path/topic *}
+				{assign var="cat" value="lain"}
+				{if $pathLower == 'jsea' || $pathLower == 'jset'}
+					{assign var="cat" value="ekonomi"}
+				{elseif $pathLower == 'jnk'}
+					{assign var="cat" value="hukum"}
+				{elseif $pathLower == 'jspp' || $pathLower == 'jptp' || $pathLower == 'jnpp'}
+					{assign var="cat" value="sosial"}
+				{elseif $pathLower == 'jhpsm'}
+					{assign var="cat" value="kesehatan"}
+				{elseif $pathLower == 'jksta' || $pathLower == 'jsdka' || $pathLower == 'jasintek' || $pathLower == 'ijas' || $pathLower == 'jcddc'}
+					{assign var="cat" value="teknik"}
+				{/if}
+
+				<div class="di-journal-card" data-category="{$cat}" data-title="{$journal->getLocalizedName()|escape|lower}" data-acronym="{$acronym|default:$journal->getPath()|lower}" data-issn="{$onlineIssn|default:''}">
+					<div class="di-card-thumb">
+						<a href="{$url}">
+							{if $thumb}
+								<img src="{$journalFilesPath}{$journal->getId()}/{$thumb.uploadName|escape:"url"}" alt="{$journal->getLocalizedName()|escape}">
+							{else}
+								<img src="{$baseUrl}/public/site/images/featured-cover.jpg" alt="{$journal->getLocalizedName()|escape}">
+							{/if}
+						</a>
+					</div>
+					<div class="di-card-body">
+						<div class="di-card-tags">
+							<span class="di-card-acronym">{$acronym|default:$journal->getPath()|upper|truncate:6:""}</span>
+							<span class="di-card-issn">E-ISSN: {$onlineIssn|default:'2548-xxxx'}</span>
+						</div>
+						<h3 class="di-card-title">
+							<a href="{$url}" title="{$journal->getLocalizedName()|escape}">
+								{$journal->getLocalizedName()|escape}
+							</a>
+						</h3>
+						<div class="di-card-desc">
+							{$desc|default:"Journal title Initials Frequency DOI Print ISSN Online ISSN Editor-in-chief Publisher Indexing"}
+						</div>
+						<div class="di-card-actions">
+							<a href="{url journal=$journal->getPath() page="about"}" class="di-card-btn-outline">Selengkapnya</a>
+							<a href="{$url}" class="di-card-btn-red">Kunjungi</a>
+						</div>
+					</div>
+				</div>
+			{/foreach}
+		</div>
+
+		<!-- Pagination Controls -->
+		<div class="di-pagination" id="paginationControls"></div>
+	</main>
+
+	<!-- 5B. BAGIAN BAWAH: EDITOR & REVIEWER (FOTO & ICON) -->
+	<section class="di-team-section" id="editor-reviewer">
+		<div class="di-container">
+			<div class="di-team-header">
+				<div>
+					<div class="di-team-badge">
+						<i class="fas fa-users-cog"></i> JURNAL MANAJEMEN
+					</div>
+					<h2 class="di-team-title">Dewan Editor &amp; Reviewer</h2>
+					<p class="di-team-sub">
+						Jajaran Editor dan Reviewer profesional yang menjaga standar kualitas publikasi ilmiah di lingkungan Denpasar Institute.
+					</p>
+				</div>
+				<div class="di-team-controls">
+					<button class="di-team-tab active" data-role="all" onclick="filterTeam('all', this)">
+						<i class="fas fa-users"></i> Semua
+					</button>
+					<button class="di-team-tab" data-role="editor" onclick="filterTeam('editor', this)">
+						<i class="fas fa-user-tie"></i> Editor
+					</button>
+					<button class="di-team-tab" data-role="reviewer" onclick="filterTeam('reviewer', this)">
+						<i class="fas fa-user-check"></i> Reviewer
+					</button>
+					<button class="di-btn-gform" onclick="openGFormModal()">
+						<i class="fas fa-file-alt"></i> Form Pendaftaran (G-Form)
+					</button>
+				</div>
+			</div>
+
+			<div class="di-team-grid" id="teamGrid">
+				<!-- Editor 1 -->
+				<div class="di-team-card" data-role="editor">
+					<div class="di-team-avatar-wrap">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%239e0000'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23ffffff'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%239e0000'>CW</text></svg>" alt="I Nyoman Cahyadi Wijaya">
+						<span class="di-team-role-icon editor" title="Editor"><i class="fas fa-user-tie"></i></span>
+					</div>
+					<span class="di-team-role-pill editor"><i class="fas fa-pen-nib"></i> Editor</span>
+					<h3 class="di-team-name">I Nyoman Cahyadi Wijaya</h3>
+					<div class="di-team-meta"><i class="fas fa-university"></i> Politeknik Negeri Bali</div>
+					<div class="di-team-meta"><i class="fas fa-book-open"></i> Jurnal Ilmiah &amp; Terapan</div>
+				</div>
+
+				<!-- Editor 2 -->
+				<div class="di-team-card" data-role="editor">
+					<div class="di-team-avatar-wrap">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%237a0000'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23ffffff'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%237a0000'>DS</text></svg>" alt="Daeng Sani Ferdiansyah">
+						<span class="di-team-role-icon editor" title="Editor"><i class="fas fa-user-tie"></i></span>
+					</div>
+					<span class="di-team-role-pill editor"><i class="fas fa-pen-nib"></i> Editor</span>
+					<h3 class="di-team-name">Daeng Sani Ferdiansyah</h3>
+					<div class="di-team-meta"><i class="fas fa-university"></i> IAI Hamzanwadi NW Pancor</div>
+					<div class="di-team-meta"><i class="fas fa-book-open"></i> Pendidikan &amp; Sosial</div>
+				</div>
+
+				<!-- Editor 3 -->
+				<div class="di-team-card" data-role="editor">
+					<div class="di-team-avatar-wrap">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%239e0000'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23ffffff'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%239e0000'>ED</text></svg>" alt="Editor Denpasar Institute">
+						<span class="di-team-role-icon editor" title="Journal Editor"><i class="fas fa-user-tie"></i></span>
+					</div>
+					<span class="di-team-role-pill editor"><i class="fas fa-pen-nib"></i> Journal Editor</span>
+					<h3 class="di-team-name">Dr. Made Sudarma, M.Si.</h3>
+					<div class="di-team-meta"><i class="fas fa-university"></i> Denpasar Institute</div>
+					<div class="di-team-meta"><i class="fas fa-book-open"></i> Ekonomi &amp; Manajemen</div>
+				</div>
+
+				<!-- Editor 4 -->
+				<div class="di-team-card" data-role="editor">
+					<div class="di-team-avatar-wrap">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%237a0000'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23ffffff'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%237a0000'>KA</text></svg>" alt="Dewan Editor">
+						<span class="di-team-role-icon editor" title="Section Editor"><i class="fas fa-user-tie"></i></span>
+					</div>
+					<span class="di-team-role-pill editor"><i class="fas fa-pen-nib"></i> Section Editor</span>
+					<h3 class="di-team-name">Dr. Ni Luh Putu Ariani</h3>
+					<div class="di-team-meta"><i class="fas fa-university"></i> Denpasar Institute</div>
+					<div class="di-team-meta"><i class="fas fa-book-open"></i> Kesehatan &amp; Pariwisata</div>
+				</div>
+
+				<!-- Reviewer 1 -->
+				<div class="di-team-card" data-role="reviewer">
+					<div class="di-team-avatar-wrap">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%231e293b'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23f5c000'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%231e293b'>RW</text></svg>" alt="Reviewer">
+						<span class="di-team-role-icon reviewer" title="Reviewer"><i class="fas fa-user-check"></i></span>
+					</div>
+					<span class="di-team-role-pill reviewer"><i class="fas fa-microscope"></i> Reviewer</span>
+					<h3 class="di-team-name">Prof. Dr. I Ketutarta, M.Hum.</h3>
+					<div class="di-team-meta"><i class="fas fa-university"></i> Universitas Udayana</div>
+					<div class="di-team-meta"><i class="fas fa-book-open"></i> Linguistik &amp; Budaya</div>
+				</div>
+
+				<!-- Reviewer 2 -->
+				<div class="di-team-card" data-role="reviewer">
+					<div class="di-team-avatar-wrap">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23334155'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23f5c000'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%23334155'>AS</text></svg>" alt="Reviewer">
+						<span class="di-team-role-icon reviewer" title="Reviewer"><i class="fas fa-user-check"></i></span>
+					</div>
+					<span class="di-team-role-pill reviewer"><i class="fas fa-microscope"></i> Reviewer</span>
+					<h3 class="di-team-name">Dr. Agus Santoso, S.T., M.T.</h3>
+					<div class="di-team-meta"><i class="fas fa-university"></i> ITB / Mitra Reviewer</div>
+					<div class="di-team-meta"><i class="fas fa-book-open"></i> Teknik &amp; Sistem Informasi</div>
+				</div>
+
+				<!-- Reviewer 3 -->
+				<div class="di-team-card" data-role="reviewer">
+					<div class="di-team-avatar-wrap">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%231e293b'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23f5c000'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%231e293b'>SH</text></svg>" alt="Reviewer">
+						<span class="di-team-role-icon reviewer" title="Reviewer"><i class="fas fa-user-check"></i></span>
+					</div>
+					<span class="di-team-role-pill reviewer"><i class="fas fa-microscope"></i> Reviewer</span>
+					<h3 class="di-team-name">Dr. Siti Hardiyanti, S.H., M.H.</h3>
+					<div class="di-team-meta"><i class="fas fa-university"></i> Denpasar Institute</div>
+					<div class="di-team-meta"><i class="fas fa-book-open"></i> Ilmu Hukum &amp; Kebijakan</div>
+				</div>
+
+				<!-- Reviewer 4 -->
+				<div class="di-team-card" data-role="reviewer">
+					<div class="di-team-avatar-wrap">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23334155'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23f5c000'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%23334155'>BP</text></svg>" alt="Reviewer">
+						<span class="di-team-role-icon reviewer" title="Reviewer"><i class="fas fa-user-check"></i></span>
+					</div>
+					<span class="di-team-role-pill reviewer"><i class="fas fa-microscope"></i> Reviewer</span>
+					<h3 class="di-team-name">Dr. Bagus Pratama, M.Pd.</h3>
+					<div class="di-team-meta"><i class="fas fa-university"></i> Denpasar Institute</div>
+					<div class="di-team-meta"><i class="fas fa-book-open"></i> Teknologi Pembelajaran</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- GOOGLE FORM MODAL -->
+	<div class="di-modal-backdrop" id="gformModal" onclick="if(event.target===this) closeGFormModal();">
+		<div class="di-modal-box">
+			<div class="di-modal-head">
+				<h3><i class="fas fa-file-alt"></i> Formulir Pendaftaran &amp; Pengajuan (Google Form)</h3>
+				<button class="di-modal-close" onclick="closeGFormModal()" title="Tutup"><i class="fas fa-times"></i></button>
+			</div>
+			<div class="di-modal-body" id="gformModalBody">
+				<!-- Diisi otomatis oleh JavaScript berdasarkan GOOGLE_FORM_URL -->
+			</div>
+		</div>
+	</div>
+
+	<!-- 6. FOOTER -->
+	<footer class="di-footer">
+		<img src="{$baseUrl}/public/site/images/footer-watermark.jpg" alt="Denpasar Institute" class="di-footer-watermark">
+		<div class="di-container di-footer-grid">
+			<!-- Col 1 -->
+			<div class="di-footer-col">
+				<div class="di-brand" style="margin-bottom: 12px;">
+					<img src="{$baseUrl}/public/site/images/logo-di.png" alt="Denpasar Institute" class="di-brand-logo" style="height: 42px;">
+					<div class="di-brand-text">
+						<span class="di-brand-title" style="font-size: 16px;">Denpasar Institute</span>
+						<span class="di-brand-sub" style="font-size: 10px;">Research & Innovation</span>
+					</div>
+				</div>
+				<p class="di-footer-desc">
+					Portal Jurnal Ilmiah resmi dikelola oleh Lembaga Riset & Pengembangan SDM Denpasar Institute
+				</p>
+				<div class="di-footer-contact">
+					<div class="di-footer-contact-item">
+						<i class="fas fa-map-marker-alt"></i>
+						<span>Denpasar, Bali 80239, Indonesia</span>
+					</div>
+					<div class="di-footer-contact-item">
+						<i class="fas fa-envelope"></i>
+						<span>info@denpasarinstitute.id</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Col 2: Tautan Penting -->
+			<div class="di-footer-col">
+				<h4>Tautan Penting</h4>
+				<div class="di-footer-links-duo">
+					<a href="https://denpasarinstitute.com">Denpasar Institute</a>
+					<a href="#daftar-jurnal">Daftar Jurnal</a>
+					<a href="https://denpasarinstitute.com/tentang-kami">Tentang Kami</a>
+					<a href="https://denpasarinstitute.com/divisi/konsultan">Konsultan</a>
+					<a href="https://denpasarinstitute.com/divisi/bursa-sdm">Bursa SDM</a>
+					<a href="https://denpasarinstitute.com/grcs-club">GRCS Club</a>
+					<a href="https://denpasarinstitute.com/event">Event</a>
+					<a href="https://denpasarinstitute.com/kontak">Kontak Kami</a>
+				</div>
+			</div>
+
+			<!-- Col 3: Navigasi Portal -->
+			<div class="di-footer-col">
+				<h4>Navigasi Portal</h4>
+				<ul class="di-footer-links">
+					<li><a href="{$baseUrl}">Beranda</a></li>
+					<li><a href="#daftar-jurnal">Daftar Jurnal</a></li>
+					<li><a href="https://denpasarinstitute.com/tentang-kami">Tentang Kami</a></li>
+					<li><a href="{url page="login"}">Portal Anggota</a></li>
+				</ul>
+			</div>
+
+			<!-- Col 4 -->
+			<div class="di-footer-col">
+				<p class="di-footer-note">
+					Dikelola secara profesional untuk memajukan publikasi penelitian dan diseminasi ilmu pengetahuan.
+				</p>
+			</div>
+		</div>
+
+		<!-- Copyright Bottom Bar -->
+		<div class="di-copyright-bar">
+			<div class="di-container">
+				&copy; 2025 Denpasar Institute. Semua Hak Cipta Dilindungi.
+			</div>
+		</div>
+	</footer>
+
+	<!-- Interactive Client-side Script -->
+	<script>
+		// Featured Journals Data for Carousel
+		var featuredList = [
+			{
+				title: "Jurnal Hukum Prasada",
+				abbr: "JHP",
+				eissn: "2548-4524",
+				pissn: "2337-795X",
+				desc: "Journal title Initials Frequency DOI Print ISSN Online ISSN Editor-in-chief Publisher Indexing : Jurnal Hukum Prasada...",
+				cover: "{$baseUrl}/public/site/images/featured-cover.jpg",
+				url: "{$baseUrl}/index.php/JNK"
+			},
+			{
+				title: "Jurnal Studi Ekonomi dan Akuntansi",
+				abbr: "JSEA",
+				eissn: "2987-1234",
+				pissn: "2987-5678",
+				desc: "Jurnal ilmiah yang menyajikan kajian mendalam mengenai ilmu ekonomi, akuntansi, dan manajemen keuangan terapan.",
+				cover: "{$baseUrl}/public/journals/1/journalThumbnail_id_ID.png",
+				url: "{$baseUrl}/index.php/jsea"
+			},
+			{
+				title: "Jurnal SDM dan Ekonomi Terapan",
+				abbr: "JSET",
+				eissn: "2808-9876",
+				pissn: "2808-5432",
+				desc: "Eksplorasi hubungan antara pengembangan sumber daya manusia dan implementasi ekonomi terapan.",
+				cover: "{$baseUrl}/public/journals/2/journalThumbnail_id_ID.jpg",
+				url: "{$baseUrl}/index.php/JSET"
+			},
+			{
+				title: "Jurnal Sains Pariwisata dan Perhotelan",
+				abbr: "JSPP",
+				eissn: "3032-7938",
+				pissn: "3032-1122",
+				desc: "Publikasi ilmiah mengenai perkembangan terkini industri pariwisata, perhotelan, dan keberlanjutan destinasi.",
+				cover: "{$baseUrl}/public/journals/4/journalThumbnail_en_US.png",
+				url: "{$baseUrl}/index.php/jspp"
+			},
+			{
+				title: "Jurnal Sains Data & Kecerdasan Artifisial",
+				abbr: "JSDKA",
+				eissn: "2775-6543",
+				pissn: "2775-8901",
+				desc: "Publikasi riset mutakhir dalam bidang data science, artificial intelligence, machine learning, dan transformasi digital.",
+				cover: "{$baseUrl}/public/journals/9/journalThumbnail_id_ID.png",
+				url: "{$baseUrl}/index.php/jsdka"
+			}
+		];
+
+		var curFeatIndex = 0;
+		function updateFeaturedCard() {
+			var f = featuredList[curFeatIndex];
+			document.getElementById('featTitle').textContent = f.title;
+			document.getElementById('featAbbr').textContent = f.abbr;
+			document.getElementById('featEissn').textContent = f.eissn;
+			document.getElementById('featPissn').textContent = f.pissn;
+			document.getElementById('featDesc').textContent = f.desc;
+			document.getElementById('featCover').src = f.cover;
+			document.getElementById('featBtnVisit').href = f.url;
+			
+			var dots = document.querySelectorAll('.di-featured-dot');
+			dots.forEach(function(dot, idx) {
+				if (idx === curFeatIndex) {
+					dot.classList.add('active');
+				} else {
+					dot.classList.remove('active');
+				}
+			});
+		}
+
+		function nextFeatured() {
+			curFeatIndex = (curFeatIndex + 1) % featuredList.length;
+			updateFeaturedCard();
+		}
+
+		function prevFeatured() {
+			curFeatIndex = (curFeatIndex - 1 + featuredList.length) % featuredList.length;
+			updateFeaturedCard();
+		}
+
+		function setFeatured(idx) {
+			curFeatIndex = idx;
+			updateFeaturedCard();
+		}
+
+		// Auto advance carousel every 6 seconds
+		setInterval(nextFeatured, 6000);
+
+		// Category & Search Filter
+		var currentCategory = 'all';
+		var currentPage = 1;
+		var itemsPerPage = 8;
+
+		function setCategory(cat, btn) {
+			currentCategory = cat;
+			currentPage = 1;
+			var pills = document.querySelectorAll('.di-pill');
+			pills.forEach(function(p) { p.classList.remove('active'); });
+			if (btn) btn.classList.add('active');
+			filterJournals();
+		}
+
+		function focusSearch() {
+			var el = document.getElementById('journalSearchInput');
+			el.focus();
+			el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		}
+
+		function filterJournals() {
+			var keyword = document.getElementById('journalSearchInput').value.toLowerCase().trim();
+			var cards = document.querySelectorAll('.di-journal-card');
+			var matchedCards = [];
+
+			cards.forEach(function(card) {
+				var cat = card.getAttribute('data-category');
+				var title = card.getAttribute('data-title');
+				var acronym = card.getAttribute('data-acronym');
+				var issn = card.getAttribute('data-issn');
+
+				var matchCategory = (currentCategory === 'all' || cat === currentCategory);
+				var matchKeyword = (!keyword || title.indexOf(keyword) !== -1 || acronym.indexOf(keyword) !== -1 || issn.indexOf(keyword) !== -1);
+
+				if (matchCategory && matchKeyword) {
+					matchedCards.push(card);
+				} else {
+					card.style.display = 'none';
+				}
+			});
+
+			// Paginate matched cards
+			var total = matchedCards.length;
+			var totalPages = Math.ceil(total / itemsPerPage) || 1;
+			if (currentPage > totalPages) currentPage = totalPages;
+
+			var startIdx = (currentPage - 1) * itemsPerPage;
+			var endIdx = startIdx + itemsPerPage;
+
+			matchedCards.forEach(function(card, idx) {
+				if (idx >= startIdx && idx < endIdx) {
+					card.style.display = 'flex';
+				} else {
+					card.style.display = 'none';
+				}
+			});
+
+			// Update counter
+			var startLabel = total === 0 ? 0 : startIdx + 1;
+			var endLabel = Math.min(endIdx, total);
+			document.getElementById('lblCountShown').textContent = startLabel + '-' + endLabel;
+			document.getElementById('lblCountTotal').textContent = total;
+
+			// Render Pagination
+			renderPagination(totalPages);
+		}
+
+		function renderPagination(totalPages) {
+			var cont = document.getElementById('paginationControls');
+			if (totalPages <= 1) {
+				cont.innerHTML = '';
+				return;
+			}
+
+			var html = '';
+			if (currentPage > 1) {
+				html += '<button class="di-page-btn di-page-nav" onclick="goToPage(' + (currentPage - 1) + ')">&lt; Sebelum</button>';
+			} else {
+				html += '<button class="di-page-btn di-page-nav" style="opacity: 0.5; cursor: not-allowed;" disabled>&lt; Sebelum</button>';
+			}
+
+			for (var i = 1; i <= totalPages; i++) {
+				if (i === currentPage) {
+					html += '<button class="di-page-btn active">' + i + '</button>';
+				} else {
+					html += '<button class="di-page-btn" onclick="goToPage(' + i + ')">' + i + '</button>';
+				}
+			}
+
+			if (currentPage < totalPages) {
+				html += '<button class="di-page-btn di-page-nav" onclick="goToPage(' + (currentPage + 1) + ')">Lanjut &gt;</button>';
+			} else {
+				html += '<button class="di-page-btn di-page-nav" style="opacity: 0.5; cursor: not-allowed;" disabled>Lanjut &gt;</button>';
+			}
+
+			cont.innerHTML = html;
+		}
+
+		function goToPage(page) {
+			currentPage = page;
+			filterJournals();
+			document.getElementById('daftar-jurnal').scrollIntoView({ behavior: 'smooth' });
+		}
+
+		// Konfigurasi URL Google Form (Ganti dengan link Google Form resmi Anda)
+		var GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/REPLACE_WITH_YOUR_FORM_ID/viewform?embedded=true";
+
+		function toggleNavDropdown(e) {
+			if (e) e.preventDefault();
+			var dd = document.getElementById('navManajemen');
+			if (dd) dd.classList.toggle('open');
+		}
+
+		function jumpToTeam(role) {
+			var dd = document.getElementById('navManajemen');
+			if (dd) dd.classList.remove('open');
+			var btn = document.querySelector('.di-team-tab[data-role="' + role + '"]');
+			filterTeam(role, btn);
+			var sec = document.getElementById('editor-reviewer');
+			if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+		}
+
+		function filterTeam(role, btn) {
+			var tabs = document.querySelectorAll('.di-team-tab');
+			tabs.forEach(function(t) { t.classList.remove('active'); });
+			if (btn) btn.classList.add('active');
+
+			var cards = document.querySelectorAll('.di-team-card');
+			cards.forEach(function(card) {
+				var cRole = card.getAttribute('data-role');
+				if (role === 'all' || cRole === role) {
+					card.style.display = 'flex';
+				} else {
+					card.style.display = 'none';
+				}
+			});
+		}
+
+		function openGFormModal() {
+			var modal = document.getElementById('gformModal');
+			var body = document.getElementById('gformModalBody');
+			if (GOOGLE_FORM_URL.indexOf('REPLACE_WITH_YOUR_FORM_ID') !== -1) {
+				body.innerHTML =
+					'<div style="padding: 36px 28px; text-align: center;">' +
+						'<div style="width:60px;height:60px;border-radius:50%;background:#fef2f2;color:#9e0000;display:inline-flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px;"><i class="fas fa-file-signature"></i></div>' +
+						'<h4 style="font-size:17px;color:#1e293b;margin-bottom:8px;">Google Form Siap Dihubungkan</h4>' +
+						'<p style="font-size:13.5px;color:#64748b;max-width:460px;margin:0 auto 18px;">Tempelkan URL Google Form Anda pada variabel <code>GOOGLE_FORM_URL</code> di file <code>indexSite.tpl</code> untuk menampilkan formulir langsung di jendela ini.</p>' +
+						'<a href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer" class="di-btn-gform" style="text-decoration:none;"><i class="fas fa-external-link-alt"></i> Buka Google Forms</a>' +
+					'</div>';
+			} else {
+				body.innerHTML = '<iframe src="' + GOOGLE_FORM_URL + '" loading="lazy">Memuat formulir...</iframe>';
+			}
+			modal.classList.add('open');
+		}
+
+		function closeGFormModal() {
+			var modal = document.getElementById('gformModal');
+			if (modal) modal.classList.remove('open');
+		}
+
+		// Initial filter on load
+		document.addEventListener('DOMContentLoaded', function() {
+			filterJournals();
+		});
+	</script>
+</body>
+</html>
