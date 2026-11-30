@@ -719,6 +719,9 @@
 			var modal = document.getElementById('gformModal');
 			var body = document.getElementById('gformModalBody');
 			body.innerHTML =
+				'<div style="padding:14px 18px 4px 18px;background:#f8fafc;">' +
+					'<img src="{$baseUrl}/public/site/images/form-header-banner.png" alt="Header Form Pengelola Jurnal Denpasar Institute" style="width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">' +
+				'</div>' +
 				'<iframe src="' + GOOGLE_FORM_URL + '" loading="lazy">Memuat formulir...</iframe>' +
 				'<div style="padding:10px 18px;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#64748b;flex-wrap:wrap;gap:8px;">' +
 					'<span><i class="fas fa-info-circle" style="color:#9e0000;"></i> Jika formulir meminta login Google dan tidak tampil di jendela ini, klik tombol di samping.</span>' +
