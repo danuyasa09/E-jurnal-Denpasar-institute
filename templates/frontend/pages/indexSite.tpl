@@ -293,7 +293,7 @@
 						<i class="fas fa-user-check"></i> Reviewer
 					</button>
 					<button class="di-btn-gform" onclick="openGFormModal()">
-						<i class="fas fa-file-alt"></i> Form Pendaftaran (G-Form)
+						<i class="fas fa-file-alt"></i> Form Pengelola Jurnal
 					</button>
 				</div>
 			</div>
@@ -402,8 +402,13 @@
 	<div class="di-modal-backdrop" id="gformModal" onclick="if(event.target===this) closeGFormModal();">
 		<div class="di-modal-box">
 			<div class="di-modal-head">
-				<h3><i class="fas fa-file-alt"></i> Formulir Pendaftaran &amp; Pengajuan (Google Form)</h3>
-				<button class="di-modal-close" onclick="closeGFormModal()" title="Tutup"><i class="fas fa-times"></i></button>
+				<h3><i class="fas fa-file-alt"></i> Form Pengelola Jurnal</h3>
+				<div style="display:flex;align-items:center;gap:10px;">
+					<a href="https://docs.google.com/forms/d/e/1FAIpQLSfMOGt-4mKgHnCMDzR7bB4Q5WDh6SY4hyMGMkdc64pcZnya3Q/viewform" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.2);color:#fff;padding:5px 12px;border-radius:16px;font-size:12px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
+						<i class="fas fa-external-link-alt"></i> Buka Tab Baru
+					</a>
+					<button class="di-modal-close" onclick="closeGFormModal()" title="Tutup"><i class="fas fa-times"></i></button>
+				</div>
 			</div>
 			<div class="di-modal-body" id="gformModalBody">
 				<!-- Diisi otomatis oleh JavaScript berdasarkan GOOGLE_FORM_URL -->
@@ -675,8 +680,9 @@
 			document.getElementById('daftar-jurnal').scrollIntoView({ behavior: 'smooth' });
 		}
 
-		// Konfigurasi URL Google Form (Ganti dengan link Google Form resmi Anda)
-		var GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/REPLACE_WITH_YOUR_FORM_ID/viewform?embedded=true";
+		// Konfigurasi URL Google Form Pengelola Jurnal
+		var GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfMOGt-4mKgHnCMDzR7bB4Q5WDh6SY4hyMGMkdc64pcZnya3Q/viewform?embedded=true";
+		var GOOGLE_FORM_DIRECT_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfMOGt-4mKgHnCMDzR7bB4Q5WDh6SY4hyMGMkdc64pcZnya3Q/viewform";
 
 		function toggleNavDropdown(e) {
 			if (e) e.preventDefault();
@@ -712,17 +718,12 @@
 		function openGFormModal() {
 			var modal = document.getElementById('gformModal');
 			var body = document.getElementById('gformModalBody');
-			if (GOOGLE_FORM_URL.indexOf('REPLACE_WITH_YOUR_FORM_ID') !== -1) {
-				body.innerHTML =
-					'<div style="padding: 36px 28px; text-align: center;">' +
-						'<div style="width:60px;height:60px;border-radius:50%;background:#fef2f2;color:#9e0000;display:inline-flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px;"><i class="fas fa-file-signature"></i></div>' +
-						'<h4 style="font-size:17px;color:#1e293b;margin-bottom:8px;">Google Form Siap Dihubungkan</h4>' +
-						'<p style="font-size:13.5px;color:#64748b;max-width:460px;margin:0 auto 18px;">Tempelkan URL Google Form Anda pada variabel <code>GOOGLE_FORM_URL</code> di file <code>indexSite.tpl</code> untuk menampilkan formulir langsung di jendela ini.</p>' +
-						'<a href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer" class="di-btn-gform" style="text-decoration:none;"><i class="fas fa-external-link-alt"></i> Buka Google Forms</a>' +
-					'</div>';
-			} else {
-				body.innerHTML = '<iframe src="' + GOOGLE_FORM_URL + '" loading="lazy">Memuat formulir...</iframe>';
-			}
+			body.innerHTML =
+				'<iframe src="' + GOOGLE_FORM_URL + '" loading="lazy">Memuat formulir...</iframe>' +
+				'<div style="padding:10px 18px;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#64748b;flex-wrap:wrap;gap:8px;">' +
+					'<span><i class="fas fa-info-circle" style="color:#9e0000;"></i> Jika formulir meminta login Google dan tidak tampil di jendela ini, klik tombol di samping.</span>' +
+					'<a href="' + GOOGLE_FORM_DIRECT_URL + '" target="_blank" rel="noopener noreferrer" style="color:#9e0000;font-weight:600;text-decoration:none;"><i class="fas fa-external-link-alt"></i> Buka Formulir Langsung</a>' +
+				'</div>';
 			modal.classList.add('open');
 		}
 
