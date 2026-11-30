@@ -22,7 +22,7 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 	
 	<!-- Custom Portal Stylesheet -->
-	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=1.0.7" type="text/css">
+	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=1.0.9" type="text/css">
 	<script>
 		(function() {
 			var savedTheme = localStorage.getItem('di_theme');
@@ -590,7 +590,7 @@
 		// Category & Search Filter
 		var currentCategory = 'all';
 		var currentPage = 1;
-		var itemsPerPage = 8;
+		var itemsPerPage = 9;
 
 		function setCategory(cat, btn) {
 			currentCategory = cat;
@@ -735,8 +735,8 @@
 				'</div>' +
 				'<iframe src="' + GOOGLE_FORM_URL + '" loading="lazy">Memuat formulir...</iframe>' +
 				'<div style="padding:10px 18px;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#64748b;flex-wrap:wrap;gap:8px;">' +
-					'<span><i class="fas fa-info-circle" style="color:#9e0000;"></i> Jika formulir meminta login Google dan tidak tampil di jendela ini, klik tombol di samping.</span>' +
-					'<a href="' + GOOGLE_FORM_DIRECT_URL + '" target="_blank" rel="noopener noreferrer" style="color:#9e0000;font-weight:600;text-decoration:none;"><i class="fas fa-external-link-alt"></i> Buka Formulir Langsung</a>' +
+					'<span><i class="fas fa-info-circle" style="color:#1d4ed8;"></i> Jika formulir meminta login Google dan tidak tampil di jendela ini, klik tombol di samping.</span>' +
+					'<a href="' + GOOGLE_FORM_DIRECT_URL + '" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;text-decoration:none;"><i class="fas fa-external-link-alt"></i> Buka Formulir Langsung</a>' +
 				'</div>';
 			modal.classList.add('open');
 		}
