@@ -22,7 +22,15 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 	
 	<!-- Custom Portal Stylesheet -->
-	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=1.0.3" type="text/css">
+	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=1.0.7" type="text/css">
+	<script>
+		(function() {
+			var savedTheme = localStorage.getItem('di_theme');
+			if (savedTheme === 'dark') {
+				document.documentElement.setAttribute('data-theme', 'dark');
+			}
+		})();
+	</script>
 </head>
 <body class="di-portal-body">
 
@@ -89,6 +97,9 @@
 			</ul>
 
 			<div class="di-nav-right">
+				<button type="button" class="di-theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Ganti Tema Gelap / Terang" aria-label="Ganti Tema Gelap / Terang">
+					<i class="fas fa-moon" id="themeToggleIcon"></i>
+				</button>
 				<div class="di-lang-select" title="Pilih Bahasa">
 					<span style="font-size: 16px;">🇮🇩</span>
 					<span>Indonesia</span>
@@ -735,8 +746,46 @@
 			if (modal) modal.classList.remove('open');
 		}
 
-		// Initial filter on load
+		function applyThemeIcon(theme) {
+			var icon = document.getElementById('themeToggleIcon');
+			var btn = document.getElementById('themeToggleBtn');
+			if (!icon) return;
+			if (theme === 'dark') {
+				icon.className = 'fas fa-sun';
+				if (btn) btn.setAttribute('title', 'Beralih ke Tema Terang');
+			} else {
+				icon.className = 'fas fa-moon';
+				if (btn) btn.setAttribute('title', 'Beralih ke Tema Gelap');
+			}
+		}
+
+		function toggleTheme() {
+			var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+			var nextTheme = isDark ? 'light' : 'dark';
+			if (nextTheme === 'dark') {
+				document.documentElement.setAttribute('data-theme', 'dark');
+			} else {
+				document.documentElement.removeAttribute('data-theme');
+			}
+			localStorage.setItem('di_theme', nextTheme);
+			applyThemeIcon(nextTheme);
+		}
+
+		function updateNavbarScroll() {
+			var navbar = document.querySelector('.di-navbar');
+			if (!navbar) return;
+			if (window.scrollY > 40) {
+				navbar.classList.add('scrolled');
+			} else {
+				navbar.classList.remove('scrolled');
+			}
+		}
+
+		// Initial filter & theme icon on load
 		document.addEventListener('DOMContentLoaded', function() {
+			applyThemeIcon(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+			updateNavbarScroll();
+			window.addEventListener('scroll', updateNavbarScroll, { passive: true });
 			filterJournals();
 		});
 	</script>
