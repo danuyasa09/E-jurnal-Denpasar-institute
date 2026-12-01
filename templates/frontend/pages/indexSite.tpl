@@ -22,7 +22,7 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 	
 	<!-- Custom Portal Stylesheet -->
-	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=1.0.9" type="text/css">
+	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=2.0.2" type="text/css">
 	<script>
 		(function() {
 			var savedTheme = localStorage.getItem('di_theme');
@@ -71,14 +71,16 @@
 				</div>
 			</a>
 
-			<ul class="di-nav-menu">
-				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Beranda</a></li>
+			<ul class="di-nav-menu" id="diNavMenu">
+				<li class="di-nav-item"><a href="{$baseUrl}">Beranda</a></li>
 				<li class="di-nav-item active"><a href="#daftar-jurnal">Daftar Jurnal</a></li>
-				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Prosiding</a></li>
-				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Book Chapter</a></li>
+				<li class="di-nav-item"><a href="https://denpasarinstitute.com/tentang-kami" target="_blank" rel="noopener noreferrer">Tentang Kami</a></li>
+				<li class="di-nav-item"><a href="https://denpasarinstitute.com/divisi/bursa-sdm" target="_blank" rel="noopener noreferrer">Bursa SDM</a></li>
+				<li class="di-nav-item"><a href="https://denpasarinstitute.com/event" target="_blank" rel="noopener noreferrer">Event</a></li>
+				<li class="di-nav-item"><a href="https://denpasarinstitute.com" target="_blank" rel="noopener noreferrer">News</a></li>
 				<li class="di-nav-item di-nav-dropdown" id="navManajemen">
 					<a href="javascript:void(0);" onclick="toggleNavDropdown(event)">
-						<span>Jurnal Manajemen</span>
+						<span>Manajemen</span>
 						<i class="fas fa-chevron-down" style="font-size: 10px;"></i>
 					</a>
 					<ul class="di-dropdown-menu">
@@ -109,6 +111,9 @@
 					<span>Cari Jurnal</span>
 					<i class="fas fa-search"></i>
 				</button>
+				<button type="button" class="di-mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Buka Menu">
+					<i class="fas fa-bars"></i>
+				</button>
 			</div>
 		</div>
 	</header>
@@ -126,18 +131,17 @@
 					E-Journal<br>Denpasar Institute
 				</h1>
 				<p class="di-hero-subtitle">
-					Portal Resmi Jurnal Ilmiah & Publikasi Akademik Denpasar Institute
+					Portal Resmi Jurnal Ilmiah &amp; Publikasi Akademik Denpasar Institute
 				</p>
 				<div class="di-hero-actions">
 					<a href="#daftar-jurnal" class="di-btn-white">
 						<i class="fas fa-book-reader"></i> Jelajahi Jurnal
 					</a>
-					<a href="{url page="user" op="register"}" class="di-btn-yellow">
+					<a href="{url page="user" op="register"}" class="di-btn-red">
 						<i class="fas fa-paper-plane"></i> Kirim Naskah
 					</a>
 				</div>
 				<div class="di-hero-note">
-					<i class="fas fa-check-circle" style="color: var(--di-gold); margin-right: 4px;"></i>
 					Dikelola oleh akademisi, peneliti, dan mahasiswa seluruh Indonesia.
 				</div>
 			</div>
@@ -146,7 +150,7 @@
 			<div class="di-hero-right">
 				<div class="di-featured-card" id="featuredJournalCard">
 					<div class="di-featured-header">
-						<i class="fas fa-star"></i> JURNAL UNGGULAN
+						<i class="far fa-star"></i> JURNAL UNGGULAN
 					</div>
 					<div class="di-featured-content">
 						<div class="di-featured-cover">
@@ -313,7 +317,7 @@
 				<!-- Editor 1 -->
 				<div class="di-team-card" data-role="editor">
 					<div class="di-team-avatar-wrap">
-						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%239e0000'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23ffffff'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%239e0000'>CW</text></svg>" alt="I Nyoman Cahyadi Wijaya">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23b3161b'/><circle cx='60' cy='46' r='22' fill='%23ffffff'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23fee2e2'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%23b3161b'>CW</text></svg>" alt="I Nyoman Cahyadi Wijaya">
 						<span class="di-team-role-icon editor" title="Editor"><i class="fas fa-user-tie"></i></span>
 					</div>
 					<span class="di-team-role-pill editor"><i class="fas fa-pen-nib"></i> Editor</span>
@@ -325,7 +329,7 @@
 				<!-- Editor 2 -->
 				<div class="di-team-card" data-role="editor">
 					<div class="di-team-avatar-wrap">
-						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%237a0000'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23ffffff'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%237a0000'>DS</text></svg>" alt="Daeng Sani Ferdiansyah">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23880e12'/><circle cx='60' cy='46' r='22' fill='%23ffffff'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23fee2e2'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%23880e12'>DS</text></svg>" alt="Daeng Sani Ferdiansyah">
 						<span class="di-team-role-icon editor" title="Editor"><i class="fas fa-user-tie"></i></span>
 					</div>
 					<span class="di-team-role-pill editor"><i class="fas fa-pen-nib"></i> Editor</span>
@@ -337,7 +341,7 @@
 				<!-- Editor 3 -->
 				<div class="di-team-card" data-role="editor">
 					<div class="di-team-avatar-wrap">
-						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%239e0000'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23ffffff'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%239e0000'>ED</text></svg>" alt="Editor Denpasar Institute">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23b3161b'/><circle cx='60' cy='46' r='22' fill='%23ffffff'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23fee2e2'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%23b3161b'>ED</text></svg>" alt="Editor Denpasar Institute">
 						<span class="di-team-role-icon editor" title="Journal Editor"><i class="fas fa-user-tie"></i></span>
 					</div>
 					<span class="di-team-role-pill editor"><i class="fas fa-pen-nib"></i> Journal Editor</span>
@@ -349,7 +353,7 @@
 				<!-- Editor 4 -->
 				<div class="di-team-card" data-role="editor">
 					<div class="di-team-avatar-wrap">
-						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%237a0000'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23ffffff'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%237a0000'>KA</text></svg>" alt="Dewan Editor">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23880e12'/><circle cx='60' cy='46' r='22' fill='%23ffffff'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23fee2e2'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%23880e12'>KA</text></svg>" alt="Dewan Editor">
 						<span class="di-team-role-icon editor" title="Section Editor"><i class="fas fa-user-tie"></i></span>
 					</div>
 					<span class="di-team-role-pill editor"><i class="fas fa-pen-nib"></i> Section Editor</span>
@@ -361,7 +365,7 @@
 				<!-- Reviewer 1 -->
 				<div class="di-team-card" data-role="reviewer">
 					<div class="di-team-avatar-wrap">
-						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%231e293b'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23f5c000'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%231e293b'>RW</text></svg>" alt="Reviewer">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%230b3b8c'/><circle cx='60' cy='46' r='22' fill='%23ffffff'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23dbeafe'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%230b3b8c'>RW</text></svg>" alt="Reviewer">
 						<span class="di-team-role-icon reviewer" title="Reviewer"><i class="fas fa-user-check"></i></span>
 					</div>
 					<span class="di-team-role-pill reviewer"><i class="fas fa-microscope"></i> Reviewer</span>
@@ -373,7 +377,7 @@
 				<!-- Reviewer 2 -->
 				<div class="di-team-card" data-role="reviewer">
 					<div class="di-team-avatar-wrap">
-						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23334155'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23f5c000'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%23334155'>AS</text></svg>" alt="Reviewer">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23082454'/><circle cx='60' cy='46' r='22' fill='%23ffffff'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23dbeafe'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%23082454'>AS</text></svg>" alt="Reviewer">
 						<span class="di-team-role-icon reviewer" title="Reviewer"><i class="fas fa-user-check"></i></span>
 					</div>
 					<span class="di-team-role-pill reviewer"><i class="fas fa-microscope"></i> Reviewer</span>
@@ -385,7 +389,7 @@
 				<!-- Reviewer 3 -->
 				<div class="di-team-card" data-role="reviewer">
 					<div class="di-team-avatar-wrap">
-						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%231e293b'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23f5c000'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%231e293b'>SH</text></svg>" alt="Reviewer">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%230b3b8c'/><circle cx='60' cy='46' r='22' fill='%23ffffff'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23dbeafe'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%230b3b8c'>SH</text></svg>" alt="Reviewer">
 						<span class="di-team-role-icon reviewer" title="Reviewer"><i class="fas fa-user-check"></i></span>
 					</div>
 					<span class="di-team-role-pill reviewer"><i class="fas fa-microscope"></i> Reviewer</span>
@@ -397,7 +401,7 @@
 				<!-- Reviewer 4 -->
 				<div class="di-team-card" data-role="reviewer">
 					<div class="di-team-avatar-wrap">
-						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23334155'/><circle cx='60' cy='46' r='22' fill='%23fde68a'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23f5c000'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%23334155'>BP</text></svg>" alt="Reviewer">
+						<img class="di-team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23082454'/><circle cx='60' cy='46' r='22' fill='%23ffffff'/><path d='M22 112c4-22 20-34 38-34s34 12 38 34z' fill='%23dbeafe'/><text x='60' y='52' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='16' fill='%23082454'>BP</text></svg>" alt="Reviewer">
 						<span class="di-team-role-icon reviewer" title="Reviewer"><i class="fas fa-user-check"></i></span>
 					</div>
 					<span class="di-team-role-pill reviewer"><i class="fas fa-microscope"></i> Reviewer</span>
@@ -590,7 +594,7 @@
 		// Category & Search Filter
 		var currentCategory = 'all';
 		var currentPage = 1;
-		var itemsPerPage = 9;
+		var itemsPerPage = 8;
 
 		function setCategory(cat, btn) {
 			currentCategory = cat;
@@ -695,6 +699,11 @@
 		var GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfMOGt-4mKgHnCMDzR7bB4Q5WDh6SY4hyMGMkdc64pcZnya3Q/viewform?embedded=true";
 		var GOOGLE_FORM_DIRECT_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfMOGt-4mKgHnCMDzR7bB4Q5WDh6SY4hyMGMkdc64pcZnya3Q/viewform";
 
+		function toggleMobileMenu() {
+			var menu = document.getElementById('diNavMenu');
+			if (menu) menu.classList.toggle('mobile-open');
+		}
+
 		function toggleNavDropdown(e) {
 			if (e) e.preventDefault();
 			var dd = document.getElementById('navManajemen');
@@ -704,6 +713,8 @@
 		function jumpToTeam(role) {
 			var dd = document.getElementById('navManajemen');
 			if (dd) dd.classList.remove('open');
+			var menu = document.getElementById('diNavMenu');
+			if (menu) menu.classList.remove('mobile-open');
 			var btn = document.querySelector('.di-team-tab[data-role="' + role + '"]');
 			filterTeam(role, btn);
 			var sec = document.getElementById('editor-reviewer');
@@ -735,8 +746,8 @@
 				'</div>' +
 				'<iframe src="' + GOOGLE_FORM_URL + '" loading="lazy">Memuat formulir...</iframe>' +
 				'<div style="padding:10px 18px;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#64748b;flex-wrap:wrap;gap:8px;">' +
-					'<span><i class="fas fa-info-circle" style="color:#1d4ed8;"></i> Jika formulir meminta login Google dan tidak tampil di jendela ini, klik tombol di samping.</span>' +
-					'<a href="' + GOOGLE_FORM_DIRECT_URL + '" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;text-decoration:none;"><i class="fas fa-external-link-alt"></i> Buka Formulir Langsung</a>' +
+					'<span><i class="fas fa-info-circle" style="color:#0b3b8c;"></i> Jika formulir meminta login Google dan tidak tampil di jendela ini, klik tombol di samping.</span>' +
+					'<a href="' + GOOGLE_FORM_DIRECT_URL + '" target="_blank" rel="noopener noreferrer" style="color:#0b3b8c;font-weight:600;text-decoration:none;"><i class="fas fa-external-link-alt"></i> Buka Formulir Langsung</a>' +
 				'</div>';
 			modal.classList.add('open');
 		}
