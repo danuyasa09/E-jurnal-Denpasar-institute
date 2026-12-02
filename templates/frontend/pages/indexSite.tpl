@@ -22,7 +22,7 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 	
 	<!-- Custom Portal Stylesheet -->
-	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=2.0.2" type="text/css">
+	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=2.0.3" type="text/css">
 	<script>
 		(function() {
 			var savedTheme = localStorage.getItem('di_theme');
@@ -72,15 +72,13 @@
 			</a>
 
 			<ul class="di-nav-menu" id="diNavMenu">
-				<li class="di-nav-item"><a href="{$baseUrl}">Beranda</a></li>
+				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Beranda</a></li>
 				<li class="di-nav-item active"><a href="#daftar-jurnal">Daftar Jurnal</a></li>
-				<li class="di-nav-item"><a href="https://denpasarinstitute.com/tentang-kami" target="_blank" rel="noopener noreferrer">Tentang Kami</a></li>
-				<li class="di-nav-item"><a href="https://denpasarinstitute.com/divisi/bursa-sdm" target="_blank" rel="noopener noreferrer">Bursa SDM</a></li>
-				<li class="di-nav-item"><a href="https://denpasarinstitute.com/event" target="_blank" rel="noopener noreferrer">Event</a></li>
-				<li class="di-nav-item"><a href="https://denpasarinstitute.com" target="_blank" rel="noopener noreferrer">News</a></li>
+				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Prosiding</a></li>
+				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Book Chapter</a></li>
 				<li class="di-nav-item di-nav-dropdown" id="navManajemen">
 					<a href="javascript:void(0);" onclick="toggleNavDropdown(event)">
-						<span>Manajemen</span>
+						<span>Jurnal Manajemen</span>
 						<i class="fas fa-chevron-down" style="font-size: 10px;"></i>
 					</a>
 					<ul class="di-dropdown-menu">
@@ -594,7 +592,7 @@
 		// Category & Search Filter
 		var currentCategory = 'all';
 		var currentPage = 1;
-		var itemsPerPage = 8;
+		var itemsPerPage = 9;
 
 		function setCategory(cat, btn) {
 			currentCategory = cat;
