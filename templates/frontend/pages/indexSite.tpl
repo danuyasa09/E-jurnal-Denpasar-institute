@@ -72,27 +72,15 @@
 			</a>
 
 			<ul class="di-nav-menu" id="diNavMenu">
-				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Beranda</a></li>
+				<li class="di-nav-item"><a href="{$baseUrl}" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">Beranda</a></li>
 				<li class="di-nav-item active"><a href="#daftar-jurnal">Daftar Jurnal</a></li>
 				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Croshiding</a></li>
 				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Book Chapter</a></li>
-				<li class="di-nav-item di-nav-dropdown" id="navManajemen">
-					<a href="javascript:void(0);" onclick="toggleNavDropdown(event)">
+				<li class="di-nav-item" id="navManajemen">
+					<a href="javascript:void(0);" onclick="return false;" style="cursor: default; display: inline-flex; align-items: center; gap: 5px;">
 						<span>Jurnal Manajemen</span>
 						<i class="fas fa-chevron-down" style="font-size: 10px;"></i>
 					</a>
-					<ul class="di-dropdown-menu">
-						<li>
-							<a href="#editor-reviewer" onclick="jumpToTeam('editor')">
-								<i class="fas fa-user-tie"></i> Editor
-							</a>
-						</li>
-						<li>
-							<a href="#editor-reviewer" onclick="jumpToTeam('reviewer')">
-								<i class="fas fa-user-check"></i> Reviewer
-							</a>
-						</li>
-					</ul>
 				</li>
 			</ul>
 
