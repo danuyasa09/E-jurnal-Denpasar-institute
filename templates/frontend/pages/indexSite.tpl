@@ -22,7 +22,7 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 	
 	<!-- Custom Portal Stylesheet -->
-	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=2.0.3" type="text/css">
+	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=2.0.4" type="text/css">
 	<script>
 		(function() {
 			var savedTheme = localStorage.getItem('di_theme');
@@ -88,10 +88,31 @@
 				<button type="button" class="di-theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Ganti Tema Gelap / Terang" aria-label="Ganti Tema Gelap / Terang">
 					<i class="fas fa-moon" id="themeToggleIcon"></i>
 				</button>
-				<div class="di-lang-select" title="Pilih Bahasa">
-					<span style="font-size: 16px;">🇮🇩</span>
-					<span>Indonesia</span>
-					<i class="fas fa-chevron-down" style="font-size: 10px; margin-left: 2px;"></i>
+				<div class="di-lang-wrap" id="langWrap">
+					<button type="button" class="di-lang-select" onclick="toggleLangMenu(event)" title="Pilih Bahasa" aria-expanded="false">
+						{if $currentLocale|default:'id' == 'en'}
+							<svg class="di-flag-img" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="7"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="11"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="6"/></svg>
+							<span>English</span>
+						{else}
+							<svg class="di-flag-img" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="20" fill="#CE1126"/><rect y="20" width="60" height="20" fill="#FFFFFF"/></svg>
+							<span>Indonesia</span>
+						{/if}
+						<i class="fas fa-chevron-down" style="font-size: 10px; margin-left: 2px;"></i>
+					</button>
+					<ul class="di-lang-menu">
+						<li>
+							<a href="{url page="user" op="setLocale" path="id"}" class="{if ($currentLocale|default:'id') == 'id'}active{/if}">
+								<svg class="di-flag-img" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="20" fill="#CE1126"/><rect y="20" width="60" height="20" fill="#FFFFFF"/></svg>
+								<span>Indonesia</span>
+							</a>
+						</li>
+						<li>
+							<a href="{url page="user" op="setLocale" path="en"}" class="{if $currentLocale == 'en'}active{/if}">
+								<svg class="di-flag-img" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="7"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="11"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="6"/></svg>
+								<span>English</span>
+							</a>
+						</li>
+					</ul>
 				</div>
 				<button class="di-btn-cari" onclick="focusSearch()">
 					<span>Cari Jurnal</span>
@@ -695,6 +716,22 @@
 			var dd = document.getElementById('navManajemen');
 			if (dd) dd.classList.toggle('open');
 		}
+
+		function toggleLangMenu(e) {
+			if (e) {
+				e.preventDefault();
+				e.stopPropagation();
+			}
+			var wrap = document.getElementById('langWrap');
+			if (wrap) wrap.classList.toggle('open');
+		}
+
+		document.addEventListener('click', function(e) {
+			var wrap = document.getElementById('langWrap');
+			if (wrap && !wrap.contains(e.target)) {
+				wrap.classList.remove('open');
+			}
+		});
 
 		function jumpToTeam(role) {
 			var dd = document.getElementById('navManajemen');
