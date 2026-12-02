@@ -4,8 +4,9 @@
  * Custom Denpasar Institute E-Journal Portal Layout
  * Redesigned to match Figma UI mockup
  *}
+{assign var="isEn" value=($currentLocale == 'en')}
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{if $isEn}en{else}id{/if}">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -48,7 +49,7 @@
 			</div>
 			<div class="di-topbar-right">
 				<a href="{url page="login"}" class="di-portal-link">
-					<i class="fas fa-user-circle"></i> Portal Anggota
+					<i class="fas fa-user-circle"></i> {if $isEn}Member Portal{else}Portal Anggota{/if}
 				</a>
 				<div class="di-social-links">
 					<a href="https://facebook.com/denpasarinstitute" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -72,13 +73,13 @@
 			</a>
 
 			<ul class="di-nav-menu" id="diNavMenu">
-				<li class="di-nav-item"><a href="{$baseUrl}" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">Beranda</a></li>
-				<li class="di-nav-item active"><a href="#daftar-jurnal">Daftar Jurnal</a></li>
+				<li class="di-nav-item"><a href="{$baseUrl}" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">{if $isEn}Home{else}Beranda{/if}</a></li>
+				<li class="di-nav-item active"><a href="#daftar-jurnal">{if $isEn}Journals{else}Daftar Jurnal{/if}</a></li>
 				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Croshiding</a></li>
 				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Book Chapter</a></li>
 				<li class="di-nav-item" id="navManajemen">
 					<a href="javascript:void(0);" onclick="return false;" style="cursor: default; display: inline-flex; align-items: center; gap: 5px;">
-						<span>Jurnal Manajemen</span>
+						<span>{if $isEn}Journal Management{else}Jurnal Manajemen{/if}</span>
 						<i class="fas fa-chevron-down" style="font-size: 10px;"></i>
 					</a>
 				</li>
@@ -115,7 +116,7 @@
 					</ul>
 				</div>
 				<button class="di-btn-cari" onclick="focusSearch()">
-					<span>Cari Jurnal</span>
+					<span>{if $isEn}Search Journals{else}Cari Jurnal{/if}</span>
 					<i class="fas fa-search"></i>
 				</button>
 				<button type="button" class="di-mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Buka Menu">
@@ -132,24 +133,24 @@
 			<!-- Hero Left -->
 			<div class="di-hero-left">
 				<div class="di-badge-academic">
-					<i class="fas fa-book-open"></i> PORTAL AKADEMIK
+					<i class="fas fa-book-open"></i> {if $isEn}ACADEMIC PORTAL{else}PORTAL AKADEMIK{/if}
 				</div>
 				<h1 class="di-hero-title">
 					E-Journal<br>Denpasar Institute
 				</h1>
 				<p class="di-hero-subtitle">
-					Portal Resmi Jurnal Ilmiah &amp; Publikasi Akademik Denpasar Institute
+					{if $isEn}Official Scientific Journal &amp; Academic Publication Portal of Denpasar Institute{else}Portal Resmi Jurnal Ilmiah &amp; Publikasi Akademik Denpasar Institute{/if}
 				</p>
 				<div class="di-hero-actions">
 					<a href="#daftar-jurnal" class="di-btn-white">
-						<i class="fas fa-book-reader"></i> Jelajahi Jurnal
+						<i class="fas fa-book-reader"></i> {if $isEn}Explore Journals{else}Jelajahi Jurnal{/if}
 					</a>
 					<a href="{url page="user" op="register"}" class="di-btn-red">
-						<i class="fas fa-paper-plane"></i> Kirim Naskah
+						<i class="fas fa-paper-plane"></i> {if $isEn}Submit Manuscript{else}Kirim Naskah{/if}
 					</a>
 				</div>
 				<div class="di-hero-note">
-					Dikelola oleh akademisi, peneliti, dan mahasiswa seluruh Indonesia.
+					{if $isEn}Managed by academics, researchers, and students across Indonesia.{else}Dikelola oleh akademisi, peneliti, dan mahasiswa seluruh Indonesia.{/if}
 				</div>
 			</div>
 
@@ -157,7 +158,7 @@
 			<div class="di-hero-right">
 				<div class="di-featured-card" id="featuredJournalCard">
 					<div class="di-featured-header">
-						<i class="far fa-star"></i> JURNAL UNGGULAN
+						<i class="far fa-star"></i> {if $isEn}FEATURED JOURNAL{else}JURNAL UNGGULAN{/if}
 					</div>
 					<div class="di-featured-content">
 						<div class="di-featured-cover">
@@ -175,10 +176,10 @@
 							</div>
 							<div class="di-featured-actions">
 								<a href="#" id="featBtnVisit" class="di-btn-outline-sm">
-									Kunjungi <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
+									{if $isEn}Visit{else}Kunjungi{/if} <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
 								</a>
 								<a href="{url page="user" op="register"}" id="featBtnSubmit" class="di-btn-red-sm">
-									Kirim Naskah
+									{if $isEn}Submit Manuscript{else}Kirim Naskah{/if}
 								</a>
 							</div>
 						</div>
@@ -208,19 +209,19 @@
 		<div class="di-filter-card">
 			<div class="di-search-box">
 				<i class="fas fa-search di-search-icon"></i>
-				<input type="text" id="journalSearchInput" class="di-search-input" placeholder="Cari jurnal berdasarkan judul, singkatan, atau ISSN..." onkeyup="filterJournals()">
+				<input type="text" id="journalSearchInput" class="di-search-input" placeholder="{if $isEn}Search journals by title, abbreviation, or ISSN...{else}Cari jurnal berdasarkan judul, singkatan, atau ISSN...{/if}" onkeyup="filterJournals()">
 			</div>
 			<div class="di-category-row">
-				<span class="di-category-label">Kategori:</span>
-				<button class="di-pill active" onclick="setCategory('all', this)">Semua Bidang</button>
-				<button class="di-pill" onclick="setCategory('lain', this)">Lain-lain</button>
-				<button class="di-pill" onclick="setCategory('ekonomi', this)">Ekonomi & Bisnis</button>
-				<button class="di-pill" onclick="setCategory('hukum', this)">Ilmu Hukum</button>
-				<button class="di-pill" onclick="setCategory('sosial', this)">Sosial & Politik</button>
-				<button class="di-pill" onclick="setCategory('kesehatan', this)">Kedokteran & Kesehatan</button>
-				<button class="di-pill" onclick="setCategory('teknik', this)">Teknik & Sains</button>
+				<span class="di-category-label">{if $isEn}Category:{else}Kategori:{/if}</span>
+				<button class="di-pill active" onclick="setCategory('all', this)">{if $isEn}All Fields{else}Semua Bidang{/if}</button>
+				<button class="di-pill" onclick="setCategory('lain', this)">{if $isEn}Others{else}Lain-lain{/if}</button>
+				<button class="di-pill" onclick="setCategory('ekonomi', this)">{if $isEn}Economics &amp; Business{else}Ekonomi &amp; Bisnis{/if}</button>
+				<button class="di-pill" onclick="setCategory('hukum', this)">{if $isEn}Law{else}Ilmu Hukum{/if}</button>
+				<button class="di-pill" onclick="setCategory('sosial', this)">{if $isEn}Social &amp; Politics{else}Sosial &amp; Politik{/if}</button>
+				<button class="di-pill" onclick="setCategory('kesehatan', this)">{if $isEn}Medicine &amp; Health{else}Kedokteran &amp; Kesehatan{/if}</button>
+				<button class="di-pill" onclick="setCategory('teknik', this)">{if $isEn}Engineering &amp; Science{else}Teknik &amp; Sains{/if}</button>
 				<button class="di-filter-more" onclick="focusSearch()">
-					<i class="fas fa-sliders-h"></i> Filter Lanjutan
+					<i class="fas fa-sliders-h"></i> {if $isEn}Advanced Filter{else}Filter Lanjutan{/if}
 				</button>
 			</div>
 		</div>
@@ -229,7 +230,7 @@
 	<!-- 5. JOURNAL CARDS GRID -->
 	<main class="di-container di-journals-section">
 		<div class="di-journals-info">
-			Menampilkan <span id="lblCountShown">1-8</span> dari <span id="lblCountTotal">{$journals|@count}</span> jurnal.
+			{if $isEn}Showing <span id="lblCountShown">1-9</span> of <span id="lblCountTotal">{$journals|@count}</span> journals.{else}Menampilkan <span id="lblCountShown">1-9</span> dari <span id="lblCountTotal">{$journals|@count}</span> jurnal.{/if}
 		</div>
 
 		<div class="di-journals-grid" id="journalsGrid">
@@ -279,8 +280,8 @@
 							{$desc|default:"Journal title Initials Frequency DOI Print ISSN Online ISSN Editor-in-chief Publisher Indexing"}
 						</div>
 						<div class="di-card-actions">
-							<a href="{url journal=$journal->getPath() page="about"}" class="di-card-btn-outline">Selengkapnya</a>
-							<a href="{$url}" class="di-card-btn-red">Kunjungi</a>
+							<a href="{url journal=$journal->getPath() page="about"}" class="di-card-btn-outline">{if $isEn}Details{else}Selengkapnya{/if}</a>
+							<a href="{$url}" class="di-card-btn-red">{if $isEn}Visit{else}Kunjungi{/if}</a>
 						</div>
 					</div>
 				</div>
@@ -297,16 +298,16 @@
 			<div class="di-team-header">
 				<div>
 					<div class="di-team-badge">
-						<i class="fas fa-users-cog"></i> JURNAL MANAJEMEN
+						<i class="fas fa-users-cog"></i> {if $isEn}JOURNAL MANAGEMENT{else}JURNAL MANAJEMEN{/if}
 					</div>
-					<h2 class="di-team-title">Dewan Editor &amp; Reviewer</h2>
+					<h2 class="di-team-title">{if $isEn}Editorial Board &amp; Reviewers{else}Dewan Editor &amp; Reviewer{/if}</h2>
 					<p class="di-team-sub">
-						Jajaran Editor dan Reviewer profesional yang menjaga standar kualitas publikasi ilmiah di lingkungan Denpasar Institute.
+						{if $isEn}Professional Editors and Reviewers maintaining scientific publication quality standards at Denpasar Institute.{else}Jajaran Editor dan Reviewer profesional yang menjaga standar kualitas publikasi ilmiah di lingkungan Denpasar Institute.{/if}
 					</p>
 				</div>
 				<div class="di-team-controls">
 					<button class="di-team-tab active" data-role="all" onclick="filterTeam('all', this)">
-						<i class="fas fa-users"></i> Semua
+						<i class="fas fa-users"></i> {if $isEn}All{else}Semua{/if}
 					</button>
 					<button class="di-team-tab" data-role="editor" onclick="filterTeam('editor', this)">
 						<i class="fas fa-user-tie"></i> Editor
@@ -315,7 +316,7 @@
 						<i class="fas fa-user-check"></i> Reviewer
 					</button>
 					<button class="di-btn-gform" onclick="openGFormModal()">
-						<i class="fas fa-file-alt"></i> Form Pengelola Jurnal
+						<i class="fas fa-file-alt"></i> {if $isEn}Journal Manager Form{else}Form Pengelola Jurnal{/if}
 					</button>
 				</div>
 			</div>
@@ -424,12 +425,12 @@
 	<div class="di-modal-backdrop" id="gformModal" onclick="if(event.target===this) closeGFormModal();">
 		<div class="di-modal-box">
 			<div class="di-modal-head">
-				<h3><i class="fas fa-file-alt"></i> Form Pengelola Jurnal</h3>
+				<h3><i class="fas fa-file-alt"></i> {if $isEn}Journal Manager Form{else}Form Pengelola Jurnal{/if}</h3>
 				<div style="display:flex;align-items:center;gap:10px;">
 					<a href="https://docs.google.com/forms/d/e/1FAIpQLSfMOGt-4mKgHnCMDzR7bB4Q5WDh6SY4hyMGMkdc64pcZnya3Q/viewform" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.2);color:#fff;padding:5px 12px;border-radius:16px;font-size:12px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
-						<i class="fas fa-external-link-alt"></i> Buka Tab Baru
+						<i class="fas fa-external-link-alt"></i> {if $isEn}Open in New Tab{else}Buka Tab Baru{/if}
 					</a>
-					<button class="di-modal-close" onclick="closeGFormModal()" title="Tutup"><i class="fas fa-times"></i></button>
+					<button class="di-modal-close" onclick="closeGFormModal()" title="{if $isEn}Close{else}Tutup{/if}"><i class="fas fa-times"></i></button>
 				</div>
 			</div>
 			<div class="di-modal-body" id="gformModalBody">
@@ -452,7 +453,7 @@
 					</div>
 				</div>
 				<p class="di-footer-desc">
-					Portal Jurnal Ilmiah resmi dikelola oleh Lembaga Riset & Pengembangan SDM Denpasar Institute
+					{if $isEn}Official Scientific Journal Portal managed by Denpasar Institute Research &amp; HR Development{else}Portal Jurnal Ilmiah resmi dikelola oleh Lembaga Riset &amp; Pengembangan SDM Denpasar Institute{/if}
 				</p>
 				<div class="di-footer-contact">
 					<div class="di-footer-contact-item">
@@ -468,34 +469,34 @@
 
 			<!-- Col 2: Tautan Penting -->
 			<div class="di-footer-col">
-				<h4>Tautan Penting</h4>
+				<h4>{if $isEn}Important Links{else}Tautan Penting{/if}</h4>
 				<div class="di-footer-links-duo">
 					<a href="https://denpasarinstitute.com">Denpasar Institute</a>
-					<a href="#daftar-jurnal">Daftar Jurnal</a>
-					<a href="https://denpasarinstitute.com/tentang-kami">Tentang Kami</a>
-					<a href="https://denpasarinstitute.com/divisi/konsultan">Konsultan</a>
+					<a href="#daftar-jurnal">{if $isEn}Journals{else}Daftar Jurnal{/if}</a>
+					<a href="https://denpasarinstitute.com/tentang-kami">{if $isEn}About Us{else}Tentang Kami{/if}</a>
+					<a href="https://denpasarinstitute.com/divisi/konsultan">{if $isEn}Consultants{else}Konsultan{/if}</a>
 					<a href="https://denpasarinstitute.com/divisi/bursa-sdm">Bursa SDM</a>
 					<a href="https://denpasarinstitute.com/grcs-club">GRCS Club</a>
 					<a href="https://denpasarinstitute.com/event">Event</a>
-					<a href="https://denpasarinstitute.com/kontak">Kontak Kami</a>
+					<a href="https://denpasarinstitute.com/kontak">{if $isEn}Contact Us{else}Kontak Kami{/if}</a>
 				</div>
 			</div>
 
 			<!-- Col 3: Navigasi Portal -->
 			<div class="di-footer-col">
-				<h4>Navigasi Portal</h4>
+				<h4>{if $isEn}Portal Navigation{else}Navigasi Portal{/if}</h4>
 				<ul class="di-footer-links">
-					<li><a href="{$baseUrl}">Beranda</a></li>
-					<li><a href="#daftar-jurnal">Daftar Jurnal</a></li>
-					<li><a href="https://denpasarinstitute.com/tentang-kami">Tentang Kami</a></li>
-					<li><a href="{url page="login"}">Portal Anggota</a></li>
+					<li><a href="{$baseUrl}">{if $isEn}Home{else}Beranda{/if}</a></li>
+					<li><a href="#daftar-jurnal">{if $isEn}Journals{else}Daftar Jurnal{/if}</a></li>
+					<li><a href="https://denpasarinstitute.com/tentang-kami">{if $isEn}About Us{else}Tentang Kami{/if}</a></li>
+					<li><a href="{url page="login"}">{if $isEn}Member Portal{else}Portal Anggota{/if}</a></li>
 				</ul>
 			</div>
 
 			<!-- Col 4 -->
 			<div class="di-footer-col">
 				<p class="di-footer-note">
-					Dikelola secara profesional untuk memajukan publikasi penelitian dan diseminasi ilmu pengetahuan.
+					{if $isEn}Professionally managed to advance research publication and knowledge dissemination.{else}Dikelola secara profesional untuk memajukan publikasi penelitian dan diseminasi ilmu pengetahuan.{/if}
 				</p>
 			</div>
 		</div>
@@ -503,7 +504,7 @@
 		<!-- Copyright Bottom Bar -->
 		<div class="di-copyright-bar">
 			<div class="di-container">
-				&copy; 2025 Denpasar Institute. Semua Hak Cipta Dilindungi.
+				{if $isEn}&copy; 2025 Denpasar Institute. All Rights Reserved.{else}&copy; 2025 Denpasar Institute. Semua Hak Cipta Dilindungi.{/if}
 			</div>
 		</div>
 	</footer>
@@ -672,11 +673,14 @@
 				return;
 			}
 
+			var prevLbl = {if $isEn}'&lt; Prev'{else}'&lt; Sebelum'{/if};
+			var nextLbl = {if $isEn}'Next &gt;'{else}'Lanjut &gt;'{/if};
+
 			var html = '';
 			if (currentPage > 1) {
-				html += '<button class="di-page-btn di-page-nav" onclick="goToPage(' + (currentPage - 1) + ')">&lt; Sebelum</button>';
+				html += '<button class="di-page-btn di-page-nav" onclick="goToPage(' + (currentPage - 1) + ')">' + prevLbl + '</button>';
 			} else {
-				html += '<button class="di-page-btn di-page-nav" style="opacity: 0.5; cursor: not-allowed;" disabled>&lt; Sebelum</button>';
+				html += '<button class="di-page-btn di-page-nav" style="opacity: 0.5; cursor: not-allowed;" disabled>' + prevLbl + '</button>';
 			}
 
 			for (var i = 1; i <= totalPages; i++) {
@@ -688,9 +692,9 @@
 			}
 
 			if (currentPage < totalPages) {
-				html += '<button class="di-page-btn di-page-nav" onclick="goToPage(' + (currentPage + 1) + ')">Lanjut &gt;</button>';
+				html += '<button class="di-page-btn di-page-nav" onclick="goToPage(' + (currentPage + 1) + ')">' + nextLbl + '</button>';
 			} else {
-				html += '<button class="di-page-btn di-page-nav" style="opacity: 0.5; cursor: not-allowed;" disabled>Lanjut &gt;</button>';
+				html += '<button class="di-page-btn di-page-nav" style="opacity: 0.5; cursor: not-allowed;" disabled>' + nextLbl + '</button>';
 			}
 
 			cont.innerHTML = html;
@@ -763,14 +767,16 @@
 		function openGFormModal() {
 			var modal = document.getElementById('gformModal');
 			var body = document.getElementById('gformModalBody');
+			var infoMsg = {if $isEn}'If the form asks for Google Sign-In and does not appear here, click the button on the right.'{else}'Jika formulir meminta login Google dan tidak tampil di jendela ini, klik tombol di samping.'{/if};
+			var btnMsg = {if $isEn}'Open Form Directly'{else}'Buka Formulir Langsung'{/if};
 			body.innerHTML =
 				'<div style="padding:14px 18px 4px 18px;background:#f8fafc;">' +
 					'<img src="{$baseUrl}/public/site/images/form-header-banner.png" alt="Header Form Pengelola Jurnal Denpasar Institute" style="width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">' +
 				'</div>' +
-				'<iframe src="' + GOOGLE_FORM_URL + '" loading="lazy">Memuat formulir...</iframe>' +
+				'<iframe src="' + GOOGLE_FORM_URL + '" loading="lazy">Loading...</iframe>' +
 				'<div style="padding:10px 18px;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#64748b;flex-wrap:wrap;gap:8px;">' +
-					'<span><i class="fas fa-info-circle" style="color:#0b3b8c;"></i> Jika formulir meminta login Google dan tidak tampil di jendela ini, klik tombol di samping.</span>' +
-					'<a href="' + GOOGLE_FORM_DIRECT_URL + '" target="_blank" rel="noopener noreferrer" style="color:#0b3b8c;font-weight:600;text-decoration:none;"><i class="fas fa-external-link-alt"></i> Buka Formulir Langsung</a>' +
+					'<span><i class="fas fa-info-circle" style="color:#0b3b8c;"></i> ' + infoMsg + '</span>' +
+					'<a href="' + GOOGLE_FORM_DIRECT_URL + '" target="_blank" rel="noopener noreferrer" style="color:#0b3b8c;font-weight:600;text-decoration:none;"><i class="fas fa-external-link-alt"></i> ' + btnMsg + '</a>' +
 				'</div>';
 			modal.classList.add('open');
 		}
