@@ -74,7 +74,7 @@
 			<ul class="di-nav-menu" id="diNavMenu">
 				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Beranda</a></li>
 				<li class="di-nav-item active"><a href="#daftar-jurnal">Daftar Jurnal</a></li>
-				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Prosiding</a></li>
+				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Croshiding</a></li>
 				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Book Chapter</a></li>
 				<li class="di-nav-item di-nav-dropdown" id="navManajemen">
 					<a href="javascript:void(0);" onclick="toggleNavDropdown(event)">
