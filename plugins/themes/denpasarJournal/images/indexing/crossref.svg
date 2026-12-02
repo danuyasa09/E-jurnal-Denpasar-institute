@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" role="img" aria-label="Crossref">
+  <rect width="240" height="100" fill="none"/>
+  <g transform="translate(22, 20)">
+    <polygon points="0,12 24,0 24,18 0,30" fill="#ef4444"/>
+    <polygon points="0,30 24,18 48,30 24,42" fill="#f59e0b"/>
+    <polygon points="24,42 48,30 48,48 24,60" fill="#06b6d4"/>
+  </g>
+  <text x="82" y="60" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="29" fill="#334155">Crossref</text>
+</svg>

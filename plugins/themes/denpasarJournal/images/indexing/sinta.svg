@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" role="img" aria-label="SINTA">
+  <rect width="240" height="100" fill="none"/>
+  <g transform="translate(18, 22)">
+    <circle cx="28" cy="28" r="24" fill="#0d47a1"/>
+    <path d="M28 10l5 11 12 1.7-8.7 8.4 2.1 12L28 37.4l-10.4 5.7 2.1-12L11 22.7 23 21z" fill="#fbbf24"/>
+  </g>
+  <text x="80" y="54" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="32" letter-spacing="1.5" fill="#0d47a1">SINTA</text>
+  <text x="82" y="72" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="9.5" letter-spacing="0.4" fill="#475569">SCIENCE AND TECHNOLOGY INDEX</text>
+</svg>

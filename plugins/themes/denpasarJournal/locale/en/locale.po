@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Denpasar Journal Child Theme\n"
+"POT-Creation-Date: 2026-12-01 13:30+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "plugins.themes.denpasarJournal.name"
+msgstr "Denpasar Institute Journal Theme"
+
+msgid "plugins.themes.denpasarJournal.description"
+msgstr "Unified 3-column academic theme for all Denpasar Institute journals (60% White, 30% Blue, 10% Red) with dynamic DB-driven header and consistent sidebars."
+
+msgid "about.editorialTeam"
+msgstr "Editorial Team"
+
+msgid "plugins.themes.denpasarJournal.portalBack"
+msgstr "Denpasar Institute E-Journal Portal"
+
+msgid "plugins.themes.denpasarJournal.sidebar.login"
+msgstr "Login"
+
+msgid "plugins.themes.denpasarJournal.sidebar.account"
+msgstr "Account"
+
+msgid "plugins.themes.denpasarJournal.sidebar.navigationMenu"
+msgstr "Navigation Menu"
+
+msgid "plugins.themes.denpasarJournal.sidebar.authorGuideline"
+msgstr "Author Guideline"
+
+msgid "plugins.themes.denpasarJournal.sidebar.authorGuidelineDesc"
+msgstr "Review the submission guidelines and manuscript formatting instructions before submitting."
+
+msgid "plugins.themes.denpasarJournal.sidebar.viewGuidelines"
+msgstr "Read Guidelines"
+
+msgid "plugins.themes.denpasarJournal.sidebar.submitArticle"
+msgstr "Submit Manuscript"
+
+msgid "plugins.themes.denpasarJournal.sidebar.ourJournal"
+msgstr "Our Journal"
+
+msgid "plugins.themes.denpasarJournal.sidebar.indexing"
+msgstr "Indexing"
+
+msgid "plugins.themes.denpasarJournal.sidebar.indexingEmpty"
+msgstr "No indexing links configured yet. Managers can add URLs under Settings → Website → Appearance → Theme."
+
+msgid "plugins.themes.denpasarJournal.option.indexingUrlDesc"
+msgstr "Enter the full indexing profile URL (starting with https://). Leave blank to hide this badge from the Indexing sidebar box."
+
+msgid "plugins.themes.denpasarJournal.option.indexingGoogleScholar"
+msgstr "Indexing: Google Scholar URL"
+
+msgid "plugins.themes.denpasarJournal.option.indexingGaruda"
+msgstr "Indexing: GARUDA URL"
+
+msgid "plugins.themes.denpasarJournal.option.indexingSinta"
+msgstr "Indexing: SINTA URL"
+
+msgid "plugins.themes.denpasarJournal.option.indexingDimensions"
+msgstr "Indexing: Dimensions URL"
+
+msgid "plugins.themes.denpasarJournal.option.indexingCopernicus"
+msgstr "Indexing: Index Copernicus URL"
+
+msgid "plugins.themes.denpasarJournal.option.indexingCrossref"
+msgstr "Indexing: Crossref URL"
+
+msgid "plugins.themes.denpasarJournal.option.indexingScopus"
+msgstr "Indexing: Scopus URL"

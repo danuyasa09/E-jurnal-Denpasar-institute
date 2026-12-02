@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" role="img" aria-label="Index Copernicus">
+  <rect width="240" height="100" fill="none"/>
+  <g transform="translate(14, 24)">
+    <circle cx="24" cy="26" r="21" fill="#1e3a8a"/>
+    <ellipse cx="24" cy="26" rx="10" ry="21" fill="none" stroke="#93c5fd" stroke-width="2"/>
+    <line x1="3" y1="26" x2="45" y2="26" stroke="#93c5fd" stroke-width="2"/>
+    <circle cx="24" cy="26" r="21" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  </g>
+  <text x="68" y="45" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="18" letter-spacing="0.8" fill="#1e3a8a">INDEX</text>
+  <text x="68" y="67" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="18.5" fill="#334155">COPERNICUS</text>
+</svg>
