@@ -1,4 +1,4 @@
-{**
+﻿{**
  * templates/frontend/pages/indexSite.tpl
  *
  * Custom Denpasar Institute E-Journal Portal Layout
@@ -23,7 +23,7 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 	
 	<!-- Custom Portal Stylesheet -->
-	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=2.0.4" type="text/css">
+	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=2.7.0" type="text/css">
 	<script>
 		(function() {
 			var savedTheme = localStorage.getItem('di_theme');
@@ -73,16 +73,21 @@
 			</a>
 
 			<ul class="di-nav-menu" id="diNavMenu">
-				<li class="di-nav-item"><a href="{$baseUrl}" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">{if $isEn}Home{else}Beranda{/if}</a></li>
-				<li class="di-nav-item active"><a href="#daftar-jurnal">{if $isEn}Journals{else}Daftar Jurnal{/if}</a></li>
-				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Croshiding</a></li>
-				<li class="di-nav-item"><a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Book Chapter</a></li>
-				<li class="di-nav-item" id="navManajemen">
-					<a href="javascript:void(0);" onclick="return false;" style="cursor: default; display: inline-flex; align-items: center; gap: 5px;">
+				<li class="di-nav-item active"><a href="{$baseUrl}" onclick="scrollToPortalSection('beranda'); return false;">{if $isEn}Home{else}Beranda{/if}</a></li>
+				<li class="di-nav-item"><a href="#daftar-jurnal" onclick="scrollToPortalSection('daftar-jurnal'); return false;">{if $isEn}Journals{else}Daftar Jurnal{/if}</a></li>
+				<li class="di-nav-item"><a href="#daftar-jurnal" onclick="scrollToPortalSection('daftar-jurnal'); return false;">Croshiding</a></li>
+				<li class="di-nav-item"><a href="#daftar-jurnal" onclick="scrollToPortalSection('daftar-jurnal'); return false;">Book Chapter</a></li>
+				<li class="di-nav-item di-nav-dropdown" id="navManajemen">
+					<a href="javascript:void(0);" onclick="toggleNavDropdown(event);" aria-haspopup="true" aria-expanded="false" style="display: inline-flex; align-items: center; gap: 5px;">
 						<span>{if $isEn}Journal Management{else}Jurnal Manajemen{/if}</span>
 						<i class="fas fa-chevron-down" style="font-size: 10px;"></i>
 					</a>
+					<ul class="di-dropdown-menu">
+						<li><a href="#editor-reviewer" onclick="jumpToTeam('editor'); return false;"><i class="fas fa-pen-nib" aria-hidden="true"></i><span>{if $isEn}Editors{else}Editor{/if}</span></a></li>
+						<li><a href="#editor-reviewer" onclick="jumpToTeam('reviewer'); return false;"><i class="fas fa-microscope" aria-hidden="true"></i><span>Reviewer</span></a></li>
+					</ul>
 				</li>
+				<li class="di-nav-item"><a href="{url page="reputableJournals"}">{if $isEn}Reputable Journals{else}Reputable Jurnal{/if}</a></li>
 			</ul>
 
 			<div class="di-nav-right">
@@ -125,12 +130,14 @@
 			</div>
 		</div>
 	</header>
-
 	<!-- 3. HERO SECTION -->
 	<section class="di-hero">
+		<div class="di-hero-backgrounds" aria-hidden="true">
+			<div class="di-hero-background active"></div>
+			<div class="di-hero-background"></div>
+		</div>
 		<div class="di-hero-overlay"></div>
 		<div class="di-container di-hero-inner">
-			<!-- Hero Left -->
 			<div class="di-hero-left">
 				<div class="di-badge-academic">
 					<i class="fas fa-book-open"></i> {if $isEn}ACADEMIC PORTAL{else}PORTAL AKADEMIK{/if}
@@ -151,54 +158,6 @@
 				</div>
 				<div class="di-hero-note">
 					{if $isEn}Managed by academics, researchers, and students across Indonesia.{else}Dikelola oleh akademisi, peneliti, dan mahasiswa seluruh Indonesia.{/if}
-				</div>
-			</div>
-
-			<!-- Hero Right: JURNAL UNGGULAN -->
-			<div class="di-hero-right">
-				<div class="di-featured-card" id="featuredJournalCard">
-					<div class="di-featured-header">
-						<i class="far fa-star"></i> {if $isEn}FEATURED JOURNAL{else}JURNAL UNGGULAN{/if}
-					</div>
-					<div class="di-featured-content">
-						<div class="di-featured-cover">
-							<img id="featCover" src="{$baseUrl}/public/site/images/featured-cover.jpg" alt="Cover Jurnal Unggulan">
-						</div>
-						<div class="di-featured-details">
-							<h3 class="di-featured-title" id="featTitle">Jurnal Hukum Prasada</h3>
-							<div class="di-featured-meta" id="featMeta">
-								<div><strong>Abbrev. :</strong> <span id="featAbbr">JHP</span></div>
-								<div><strong>E-ISSN :</strong> <span id="featEissn">2548-4524</span></div>
-								<div><strong>P-ISSN :</strong> <span id="featPissn">2337-795X</span></div>
-							</div>
-							<div class="di-featured-desc" id="featDesc">
-								Journal title Initials Frequency DOI Print ISSN Online ISSN Editor-in-chief Publisher Indexing : Jurnal Hukum Prasada...
-							</div>
-							<div class="di-featured-actions">
-								<a href="#" id="featBtnVisit" class="di-btn-outline-sm">
-									{if $isEn}Visit{else}Kunjungi{/if} <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
-								</a>
-								<a href="{url page="user" op="register"}" id="featBtnSubmit" class="di-btn-red-sm">
-									{if $isEn}Submit Manuscript{else}Kirim Naskah{/if}
-								</a>
-							</div>
-						</div>
-					</div>
-					<div class="di-featured-nav">
-						<button class="di-featured-arrow" onclick="prevFeatured()" title="Sebelumnya">
-							<i class="fas fa-chevron-left"></i>
-						</button>
-						<div class="di-featured-dots" id="featDots">
-							<span class="di-featured-dot active" onclick="setFeatured(0)"></span>
-							<span class="di-featured-dot" onclick="setFeatured(1)"></span>
-							<span class="di-featured-dot" onclick="setFeatured(2)"></span>
-							<span class="di-featured-dot" onclick="setFeatured(3)"></span>
-							<span class="di-featured-dot" onclick="setFeatured(4)"></span>
-						</div>
-						<button class="di-featured-arrow" onclick="nextFeatured()" title="Selanjutnya">
-							<i class="fas fa-chevron-right"></i>
-						</button>
-					</div>
 				</div>
 			</div>
 		</div>
@@ -228,8 +187,8 @@
 	</div>
 
 	<!-- 5. JOURNAL CARDS GRID -->
-	<main class="di-container di-journals-section">
-		<div class="di-journals-info">
+		<main class="di-container di-journals-section">
+			<div class="di-journals-info">
 			{if $isEn}Showing <span id="lblCountShown">1-9</span> of <span id="lblCountTotal">{$journals|@count}</span> journals.{else}Menampilkan <span id="lblCountShown">1-9</span> dari <span id="lblCountTotal">{$journals|@count}</span> jurnal.{/if}
 		</div>
 
@@ -316,7 +275,7 @@
 						<i class="fas fa-user-check"></i> Reviewer
 					</button>
 					<button class="di-btn-gform" onclick="openGFormModal()">
-						<i class="fas fa-file-alt"></i> {if $isEn}Journal Manager Form{else}Form Pengelola Jurnal{/if}
+						<i class="fas fa-file-alt"></i> FORM
 					</button>
 				</div>
 			</div>
@@ -425,7 +384,7 @@
 	<div class="di-modal-backdrop" id="gformModal" onclick="if(event.target===this) closeGFormModal();">
 		<div class="di-modal-box">
 			<div class="di-modal-head">
-				<h3><i class="fas fa-file-alt"></i> {if $isEn}Journal Manager Form{else}Form Pengelola Jurnal{/if}</h3>
+				<h3><i class="fas fa-file-alt"></i> FORM</h3>
 				<div style="display:flex;align-items:center;gap:10px;">
 					<a href="https://docs.google.com/forms/d/e/1FAIpQLSfMOGt-4mKgHnCMDzR7bB4Q5WDh6SY4hyMGMkdc64pcZnya3Q/viewform" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.2);color:#fff;padding:5px 12px;border-radius:16px;font-size:12px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
 						<i class="fas fa-external-link-alt"></i> {if $isEn}Open in New Tab{else}Buka Tab Baru{/if}
@@ -511,93 +470,40 @@
 
 	<!-- Interactive Client-side Script -->
 	<script>
-		// Featured Journals Data for Carousel
-		var featuredList = [
-			{
-				title: "Jurnal Hukum Prasada",
-				abbr: "JHP",
-				eissn: "2548-4524",
-				pissn: "2337-795X",
-				desc: "Journal title Initials Frequency DOI Print ISSN Online ISSN Editor-in-chief Publisher Indexing : Jurnal Hukum Prasada...",
-				cover: "{$baseUrl}/public/site/images/featured-cover.jpg",
-				url: "{$baseUrl}/index.php/JNK"
-			},
-			{
-				title: "Jurnal Studi Ekonomi dan Akuntansi",
-				abbr: "JSEA",
-				eissn: "2987-1234",
-				pissn: "2987-5678",
-				desc: "Jurnal ilmiah yang menyajikan kajian mendalam mengenai ilmu ekonomi, akuntansi, dan manajemen keuangan terapan.",
-				cover: "{$baseUrl}/public/journals/1/journalThumbnail_id_ID.png",
-				url: "{$baseUrl}/index.php/jsea"
-			},
-			{
-				title: "Jurnal SDM dan Ekonomi Terapan",
-				abbr: "JSET",
-				eissn: "2808-9876",
-				pissn: "2808-5432",
-				desc: "Eksplorasi hubungan antara pengembangan sumber daya manusia dan implementasi ekonomi terapan.",
-				cover: "{$baseUrl}/public/journals/2/journalThumbnail_id_ID.jpg",
-				url: "{$baseUrl}/index.php/JSET"
-			},
-			{
-				title: "Jurnal Sains Pariwisata dan Perhotelan",
-				abbr: "JSPP",
-				eissn: "3032-7938",
-				pissn: "3032-1122",
-				desc: "Publikasi ilmiah mengenai perkembangan terkini industri pariwisata, perhotelan, dan keberlanjutan destinasi.",
-				cover: "{$baseUrl}/public/journals/4/journalThumbnail_en_US.png",
-				url: "{$baseUrl}/index.php/jspp"
-			},
-			{
-				title: "Jurnal Sains Data & Kecerdasan Artifisial",
-				abbr: "JSDKA",
-				eissn: "2775-6543",
-				pissn: "2775-8901",
-				desc: "Publikasi riset mutakhir dalam bidang data science, artificial intelligence, machine learning, dan transformasi digital.",
-				cover: "{$baseUrl}/public/journals/9/journalThumbnail_id_ID.png",
-				url: "{$baseUrl}/index.php/jsdka"
-			}
+		var heroBackgrounds = [
+			'{$baseUrl}/public/site/images/hero-perfect.png',
+			'{$baseUrl}/public/site/images/hero-building-clean2.png',
+			'{$baseUrl}/public/site/images/hero-building-clean.png',
+			'{$baseUrl}/public/site/images/hero-bg2.png',
+			'{$baseUrl}/public/site/images/hero-bg.png',
+			'{$baseUrl}/public/site/images/hero-banner.jpg',
+			'{$baseUrl}/public/site/images/hero-banner-clean.png'
 		];
+		var lastHeroBackgroundIndex = -1;
+		var activeHeroBackgroundLayer = 0;
+		var heroBackgroundLayers = document.querySelectorAll('.di-hero-background');
+		var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-		var curFeatIndex = 0;
-		function updateFeaturedCard() {
-			var f = featuredList[curFeatIndex];
-			document.getElementById('featTitle').textContent = f.title;
-			document.getElementById('featAbbr').textContent = f.abbr;
-			document.getElementById('featEissn').textContent = f.eissn;
-			document.getElementById('featPissn').textContent = f.pissn;
-			document.getElementById('featDesc').textContent = f.desc;
-			document.getElementById('featCover').src = f.cover;
-			document.getElementById('featBtnVisit').href = f.url;
-			
-			var dots = document.querySelectorAll('.di-featured-dot');
-			dots.forEach(function(dot, idx) {
-				if (idx === curFeatIndex) {
-					dot.classList.add('active');
-				} else {
-					dot.classList.remove('active');
-				}
-			});
+		heroBackgrounds.forEach(function(imageUrl) {
+			var image = new Image();
+			image.src = imageUrl;
+		});
+
+		function setRandomHeroBackground() {
+			var nextIndex = Math.floor(Math.random() * heroBackgrounds.length);
+			if (heroBackgrounds.length > 1 && nextIndex === lastHeroBackgroundIndex) {
+				nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (heroBackgrounds.length - 1))) % heroBackgrounds.length;
+			}
+			lastHeroBackgroundIndex = nextIndex;
+			var nextLayer = 1 - activeHeroBackgroundLayer;
+			heroBackgroundLayers[nextLayer].style.backgroundImage = 'url("' + heroBackgrounds[nextIndex] + '")';
+			heroBackgroundLayers[nextLayer].classList.add('active');
+			heroBackgroundLayers[activeHeroBackgroundLayer].classList.remove('active');
+			activeHeroBackgroundLayer = nextLayer;
 		}
 
-		function nextFeatured() {
-			curFeatIndex = (curFeatIndex + 1) % featuredList.length;
-			updateFeaturedCard();
-		}
-
-		function prevFeatured() {
-			curFeatIndex = (curFeatIndex - 1 + featuredList.length) % featuredList.length;
-			updateFeaturedCard();
-		}
-
-		function setFeatured(idx) {
-			curFeatIndex = idx;
-			updateFeaturedCard();
-		}
-
-		// Auto advance carousel every 6 seconds
-		setInterval(nextFeatured, 6000);
+		setRandomHeroBackground();
+		if (!prefersReducedMotion) window.setInterval(setRandomHeroBackground, 5000);
 
 		// Category & Search Filter
 		var currentCategory = 'all';
@@ -715,10 +621,31 @@
 			if (menu) menu.classList.toggle('mobile-open');
 		}
 
+		function scrollToPortalSection(id) {
+			if (id === 'beranda') {
+				window.scrollTo({ top: 0, behavior: 'smooth' });
+			} else {
+				var target = document.getElementById(id);
+				if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			}
+			var navItems = document.querySelectorAll('#diNavMenu > .di-nav-item');
+			navItems.forEach(function(item) { item.classList.remove('active'); });
+			var activeLink = document.querySelector('#diNavMenu > .di-nav-item > a[onclick*="' + id + '"]');
+			if (activeLink && activeLink.parentElement) activeLink.parentElement.classList.add('active');
+			var menu = document.getElementById('diNavMenu');
+			if (menu) menu.classList.remove('mobile-open');
+			var dropdown = document.getElementById('navManajemen');
+			if (dropdown) dropdown.classList.remove('open');
+		}
+
 		function toggleNavDropdown(e) {
 			if (e) e.preventDefault();
 			var dd = document.getElementById('navManajemen');
-			if (dd) dd.classList.toggle('open');
+			if (dd) {
+				var isOpen = dd.classList.toggle('open');
+				var link = dd.querySelector('a[aria-haspopup]');
+				if (link) link.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+			}
 		}
 
 		function toggleLangMenu(e) {
@@ -739,13 +666,17 @@
 
 		function jumpToTeam(role) {
 			var dd = document.getElementById('navManajemen');
-			if (dd) dd.classList.remove('open');
+			if (dd) {
+				dd.classList.remove('open');
+				document.querySelectorAll('#diNavMenu > .di-nav-item').forEach(function(item) { item.classList.remove('active'); });
+				dd.classList.add('active');
+			}
 			var menu = document.getElementById('diNavMenu');
 			if (menu) menu.classList.remove('mobile-open');
 			var btn = document.querySelector('.di-team-tab[data-role="' + role + '"]');
 			filterTeam(role, btn);
 			var sec = document.getElementById('editor-reviewer');
-			if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+			if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 		}
 
 		function filterTeam(role, btn) {
@@ -823,6 +754,12 @@
 
 		// Initial filter & theme icon on load
 		document.addEventListener('DOMContentLoaded', function() {
+			if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+			window.scrollTo(0, 0);
+			var navItems = document.querySelectorAll('#diNavMenu > .di-nav-item');
+			navItems.forEach(function(item) { item.classList.remove('active'); });
+			var homeItem = document.querySelector('#diNavMenu > .di-nav-item:first-child');
+			if (homeItem) homeItem.classList.add('active');
 			applyThemeIcon(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 			updateNavbarScroll();
 			window.addEventListener('scroll', updateNavbarScroll, { passive: true });

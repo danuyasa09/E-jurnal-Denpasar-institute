@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Denpasar Institute - E-Journal Portal Theme CSS
    Strict 3-Color Rule: 60% White, 30% Blue, 10% Red
    ========================================================================== */
@@ -175,19 +175,12 @@ a {
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
-  min-width: 230px;
 }
 
 .di-brand-logo {
-  display: block;
-  height: 56px;
+  height: 46px;
   width: auto;
-  max-width: 82px;
-  flex: 0 0 auto;
   object-fit: contain;
-  border-radius: 0;
-  background: transparent;
-  filter: none;
 }
 
 .di-brand-text {
@@ -261,9 +254,9 @@ a {
   transition: color 0.25s ease, border-color 0.25s ease;
 }
 
-.di-nav-item:hover > a[aria-haspopup],
-.di-nav-item:focus-within > a[aria-haspopup],
-.di-nav-item.active > a[aria-haspopup] {
+.di-nav-dropdown:hover > a[aria-haspopup],
+.di-nav-dropdown:focus-within > a[aria-haspopup],
+.di-nav-dropdown.active > a[aria-haspopup] {
   border-color: var(--di-blue);
 }
 
@@ -467,49 +460,42 @@ a {
    ========================================== */
 .di-hero {
   position: relative;
-  isolation: isolate;
   background-color: var(--di-blue-dark);
   min-height: 510px;
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: 72px 0 134px;
   overflow: hidden;
 }
 
-.di-hero-slides,
-.di-hero-slide {
+.di-hero-backgrounds,
+.di-hero-background {
   position: absolute;
   inset: 0;
 }
 
-.di-hero-slides {
-  z-index: 0;
-  background: var(--di-blue-dark);
+.di-hero-backgrounds {
+  overflow: hidden;
 }
 
-.di-hero-slide {
+.di-hero-background {
   background-size: cover;
-  background-position: center 45%;
+  background-position: center;
   background-repeat: no-repeat;
   opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 1.4s ease, transform 7s ease;
+  transition: opacity 1.5s ease-in-out;
+  will-change: opacity;
 }
 
-.di-hero-slide.active {
+.di-hero-background.active {
   opacity: 1;
-  transform: scale(1);
 }
 
 .di-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(8, 36, 84, 0.58) 0%,
-    rgba(11, 59, 140, 0.22) 28%,
-    rgba(11, 59, 140, 0) 52%
-  );
+  background: rgba(8, 36, 84, 0.58);
   pointer-events: none;
 }
 
@@ -523,7 +509,7 @@ a {
 }
 
 .di-hero-left {
-  width: min(100%, 850px);
+  width: min(100%, 900px);
   color: var(--di-white);
   background: transparent;
   backdrop-filter: none;
@@ -535,29 +521,24 @@ a {
   text-align: center;
 }
 
-.di-hero-left .di-badge-academic {
-  margin-left: auto;
-  margin-right: auto;
-}
-
+.di-hero-left .di-badge-academic,
 .di-hero-left .di-hero-subtitle {
   margin-left: auto;
   margin-right: auto;
-}
-
-.di-hero-left .di-hero-actions {
-  justify-content: center;
 }
 
 .di-hero-left .di-hero-title {
   font-size: clamp(42px, 6vw, 72px);
   line-height: 1.08;
-  margin-bottom: 18px;
 }
 
 .di-hero-left .di-hero-subtitle {
+  max-width: 700px;
   font-size: clamp(16px, 2vw, 20px);
-  max-width: 660px;
+}
+
+.di-hero-left .di-hero-actions {
+  justify-content: center;
 }
 
 .di-badge-academic {
@@ -1706,14 +1687,8 @@ a {
   .di-hero-left {
     padding: 8px 0;
   }
-  .di-hero-left .di-hero-title {
-    font-size: clamp(36px, 9vw, 48px);
-  }
-  .di-hero-overlay {
-    background: linear-gradient(90deg, rgba(8, 36, 84, 0.82), rgba(8, 36, 84, 0.48));
-  }
-  .di-hero-slide {
-    background-position: center;
+  .di-hero-title {
+    font-size: 28px;
   }
   .di-lang-select {
     display: none;
@@ -1795,17 +1770,23 @@ body.di-portal-body,
   color: #94a3b8;
 }
 
-[data-theme="dark"] .di-navbar .di-nav-item a {
+[data-theme="dark"] .di-navbar .di-nav-item > a {
   color: #e2e8f0;
 }
 
-[data-theme="dark"] .di-navbar .di-nav-item.active a,
-[data-theme="dark"] .di-navbar .di-nav-item a:hover {
+[data-theme="dark"] .di-navbar .di-nav-item.active > a,
+[data-theme="dark"] .di-navbar .di-nav-item > a:hover {
   color: #60a5fa;
 }
 
-[data-theme="dark"] .di-navbar .di-nav-item.active a::after {
+[data-theme="dark"] .di-navbar .di-nav-item > a::after {
   background-color: #60a5fa;
+}
+
+[data-theme="dark"] .di-navbar .di-nav-dropdown:hover > a[aria-haspopup],
+[data-theme="dark"] .di-navbar .di-nav-dropdown:focus-within > a[aria-haspopup],
+[data-theme="dark"] .di-navbar .di-nav-dropdown.active > a[aria-haspopup] {
+  border-color: #60a5fa;
 }
 
 [data-theme="dark"] .di-navbar .di-lang-select {
