@@ -799,15 +799,8 @@ body.dj-journal-theme #customblock-our-jurnal {
   object-fit: contain;
 }
 
-.dj-indexing-empty {
-  margin: 0;
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--dj-muted);
-  background: var(--dj-yellow-soft);
-  border: 1px dashed #fdba74;
-  border-radius: 5px;
-  padding: 9px 10px;
+.dj-indexing-content {
+  min-height: 56px;
 }
 
 /* Right Sidebar: Our Journal Cover */

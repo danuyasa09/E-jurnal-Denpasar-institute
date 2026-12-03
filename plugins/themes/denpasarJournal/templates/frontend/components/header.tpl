@@ -302,10 +302,6 @@
 										</li>
 									{/foreach}
 								</ul>
-							{else}
-								<p class="dj-indexing-empty">
-									{translate key="plugins.themes.denpasarJournal.sidebar.indexingEmpty"}
-								</p>
 							{/if}
 						</div>
 					</div>
