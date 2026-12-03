@@ -21,6 +21,7 @@ use APP\core\Application;
 use APP\facades\Repo;
 use APP\file\PublicFileManager;
 use APP\handler\Handler;
+use APP\site\PortalSettings;
 use APP\template\TemplateManager;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -73,6 +74,7 @@ class AdminHandler extends Handler
                 'index',
                 'contexts',
                 'settings',
+                'portalSettings',
                 'wizard',
                 'systemInfo',
                 'phpinfo',
@@ -775,9 +777,73 @@ class AdminHandler extends Handler
                     'contextIds' => [PKPApplication::SITE_CONTEXT_ID],
                     'count' => 30,
                 ],
-                'items' => $items->values(),
-                'itemsMax' => $itemsMax,
-            ]
+            'items' => $items->values(),
+            'itemsMax' => $itemsMax,
+        ]);
+    }
+
+    /**
+     * Backoffice page for configuring the Denpasar Institute portal homepage (indexSite.tpl).
+     *
+     * @param array $args
+     * @param PKPRequest $request
+     */
+    public function portalSettings($args, $request)
+    {
+        $this->setupTemplate($request);
+        $journalDao = DAORegistry::getDAO('JournalDAO'); /** @var \APP\journal\JournalDAO $journalDao */
+        $allJournals = $journalDao->getAll(false)->toArray();
+        $validJournalIds = array_map(fn ($j) => (int) $j->getId(), $allJournals);
+
+        if ($request->isPost()) {
+            if (!$request->checkCSRF()) {
+                return new JSONMessage(false);
+            }
+            PortalSettings::saveConfig($_POST, $validJournalIds);
+            $request->redirect(null, 'admin', 'portalSettings', null, ['saved' => 1]);
+            return;
+        }
+
+        $router = $request->getRouter();
+        $templateMgr = TemplateManager::getManager($request);
+        $breadcrumbs = $templateMgr->getTemplateVars('breadcrumbs');
+        $breadcrumbs[] = [
+            'id' => 'portalSettings',
+            'name' => 'Backoffice Portal Utama',
+        ];
+
+        $journalRows = [];
+        foreach ($allJournals as $j) {
+            $jid = (int) $j->getId();
+            $path = (string) $j->getPath();
+            $journalRows[] = [
+                'id' => $jid,
+                'path' => $path,
+                'name' => (string) $j->getLocalizedName(),
+                'acronym' => trim((string) ($j->getLocalizedData('acronym') ?? '')) ?: strtoupper($path),
+                'enabled' => (bool) $j->getEnabled(),
+                'onlineIssn' => trim((string) ($j->getData('onlineIssn') ?? '')),
+                'manageUrl' => $router->url($request, $path, 'management', 'settings', ['website']),
+            ];
+        }
+
+        $templateMgr->addStyleSheet(
+            'portalBackoffice',
+            $request->getBaseUrl() . '/public/site/portal-backoffice.css?v=1.0.0',
+            ['contexts' => ['backend'], 'priority' => TemplateManager::STYLE_SEQUENCE_LAST]
         );
+
+        $templateMgr->assign([
+            'breadcrumbs' => $breadcrumbs,
+            'pageTitle' => 'Backoffice Halaman Utama Portal',
+            'portalConfig' => PortalSettings::getConfig(),
+            'portalJournals' => $journalRows,
+            'portalCategories' => PortalSettings::getCategoryOptions(),
+            'portalSaved' => (bool) $request->getUserVar('saved'),
+            'portalPreviewUrl' => $router->url($request, Application::SITE_CONTEXT_PATH, 'index'),
+            'adminIndexUrl' => $router->url($request, Application::SITE_CONTEXT_PATH, 'admin'),
+        ]);
+
+        $templateMgr->display('admin/portalSettings.tpl');
     }
 }

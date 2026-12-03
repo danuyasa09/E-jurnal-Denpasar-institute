@@ -43,6 +43,20 @@
 		</template>
 	</action-panel>
 	<action-panel>
+		<h2>Backoffice Halaman Utama Portal</h2>
+		<p>
+			Atur teks Hero, Jurnal Unggulan, kategori filter jurnal, tautan navbar portal, seksi Dewan Editor &amp; Reviewer, kontak, dan footer halaman utama Denpasar Institute tanpa mengubah kode.
+		</p>
+		<template #actions>
+			<pkp-button
+				element="a"
+				href="{url op="portalSettings"}"
+			>
+				Kelola Halaman Utama Portal
+			</pkp-button>
+		</template>
+	</action-panel>
+	<action-panel>
 		<h2>{translate key="admin.systemInformation"}</h2>
 		<p>
 			{translate key="admin.systemInformation.description"}

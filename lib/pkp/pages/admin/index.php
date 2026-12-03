@@ -22,6 +22,7 @@ switch ($op) {
     case 'contexts':
     case 'settings':
     case 'saveSettings':
+    case 'portalSettings':
     case 'wizard':
     case 'systemInfo':
     case 'phpinfo':
