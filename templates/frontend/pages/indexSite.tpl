@@ -285,8 +285,8 @@
 					<button class="di-team-tab" data-role="reviewer" onclick="filterTeam('reviewer', this)">
 						<i class="fas fa-user-check"></i> Reviewer ({$reviewerCount})
 					</button>
-					<button class="di-btn-gform" onclick="openGFormModal()">
-						<i class="fas fa-file-alt"></i> FORM
+					<button type="button" class="di-btn-gform" onclick="openGFormModal()">
+						<i class="fas fa-file-alt"></i> {if $isEn}MANAGER FORM{else}FORM PENGELOLA{/if}
 					</button>
 				</div>
 			</div>
@@ -320,20 +320,199 @@
 	</section>
 	{/if}
 
-	<!-- GOOGLE FORM MODAL -->
+	<!-- NATIVE JOURNAL MANAGER FORM MODAL -->
 	<div class="di-modal-backdrop" id="gformModal" onclick="if(event.target===this) closeGFormModal();">
-		<div class="di-modal-box">
+		<div class="di-modal-box di-modal-form-box">
 			<div class="di-modal-head">
-				<h3><i class="fas fa-file-alt"></i> FORM</h3>
-				<div style="display:flex;align-items:center;gap:10px;">
-					<a href="{$portalConfig.googleFormUrl|escape}" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.2);color:#fff;padding:5px 12px;border-radius:16px;font-size:12px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
-						<i class="fas fa-external-link-alt"></i> {if $isEn}Open in New Tab{else}Buka Tab Baru{/if}
-					</a>
-					<button class="di-modal-close" onclick="closeGFormModal()" title="{if $isEn}Close{else}Tutup{/if}"><i class="fas fa-times"></i></button>
-				</div>
+				<h3><i class="fas fa-file-alt"></i> {if $isEn}Journal Manager Application Form{else}Formulir Pendaftaran Pengelola Jurnal{/if}</h3>
+				<button type="button" class="di-modal-close" onclick="closeGFormModal()" title="{if $isEn}Close{else}Tutup{/if}"><i class="fas fa-times"></i></button>
 			</div>
 			<div class="di-modal-body" id="gformModalBody">
-				<!-- Diisi otomatis oleh JavaScript berdasarkan GOOGLE_FORM_URL -->
+				<div class="di-jmf-wrap">
+					<div class="di-jmf-banner">
+						<img src="{$baseUrl}/public/site/images/form-header-banner.png" alt="Header Form Pengelola Jurnal Denpasar Institute">
+					</div>
+
+					<div class="di-jmf-intro-card">
+						<h4>Formulir Pendaftaran Pengelola Jurnal Denpasar Institute</h4>
+						<p class="di-jmf-req-note"><span class="di-jmf-req">*</span> Menunjukkan pertanyaan yang wajib diisi</p>
+					</div>
+
+					<div id="jmfAlertError" class="di-jmf-alert error" style="display:none;"></div>
+
+					<div id="jmfSuccessView" class="di-jmf-success-card" style="display:none;">
+						<div class="di-jmf-success-icon"><i class="fas fa-check-circle"></i></div>
+						<h4>Pendaftaran Berhasil Dikirim</h4>
+						<p id="jmfSuccessMsg">Data pendaftaran Pengelola Jurnal Anda telah tersimpan dan dapat ditinjau oleh admin di Backoffice Portal.</p>
+						<div class="di-jmf-success-actions">
+							<button type="button" class="di-jmf-btn-primary" onclick="resetJmfSuccess()">Kirim Pendaftaran Lain</button>
+							<button type="button" class="di-jmf-btn-ghost" onclick="closeGFormModal()">Tutup</button>
+						</div>
+					</div>
+
+					<form id="journalManagerForm" class="di-jmf-form" method="post" action="{url page="index" op="submitManagerForm"}" enctype="multipart/form-data" onsubmit="return submitManagerApplication(event);">
+						<input type="hidden" name="csrfToken" value="{$portalCsrfToken|escape}">
+
+						<div class="di-jmf-card">
+							<label class="di-jmf-label" for="jmf_fullName">Nama Lengkap dengan Gelar <span class="di-jmf-req">*</span></label>
+							<input type="text" id="jmf_fullName" name="fullName" class="di-jmf-input" placeholder="Jawaban Anda" required>
+						</div>
+
+						<div class="di-jmf-card">
+							<label class="di-jmf-label" for="jmf_phone">HP/ Whatsapp <span class="di-jmf-req">*</span></label>
+							<input type="text" id="jmf_phone" name="phoneWhatsapp" class="di-jmf-input di-jmf-input-sm" placeholder="Jawaban Anda" required>
+						</div>
+
+						<div class="di-jmf-card">
+							<label class="di-jmf-label" for="jmf_affiliation">Afiliasi/Institusi</label>
+							<input type="text" id="jmf_affiliation" name="affiliation" class="di-jmf-input di-jmf-input-md" placeholder="Jawaban Anda">
+						</div>
+
+						<div class="di-jmf-card">
+							<label class="di-jmf-label" for="jmf_email">E-MAIL</label>
+							<input type="email" id="jmf_email" name="email" class="di-jmf-input di-jmf-input-md" placeholder="Jawaban Anda">
+						</div>
+
+						<div class="di-jmf-card">
+							<label class="di-jmf-label" for="jmf_address">Alamat</label>
+							<input type="text" id="jmf_address" name="address" class="di-jmf-input" placeholder="Jawaban Anda">
+						</div>
+
+						<div class="di-jmf-card">
+							<label class="di-jmf-label" for="jmf_expertise">Bidang Ilmu</label>
+							<input type="text" id="jmf_expertise" name="expertiseField" class="di-jmf-input di-jmf-input-md" placeholder="Jawaban Anda">
+						</div>
+
+						<div class="di-jmf-card">
+							<div class="di-jmf-label">Memiliki Pengalaman sebagai Editor atau Reviewer</div>
+							<div class="di-jmf-choice-list">
+								<label class="di-jmf-choice">
+									<input type="radio" name="hasExperience" value="Ya">
+									<span>Ya</span>
+								</label>
+								<label class="di-jmf-choice">
+									<input type="radio" name="hasExperience" value="Tidak">
+									<span>Tidak</span>
+								</label>
+							</div>
+						</div>
+
+						<div class="di-jmf-card">
+							<div class="di-jmf-label">Daftar Sebagai (boleh pilih lebih dari satu)</div>
+							<div class="di-jmf-choice-list">
+								{foreach from=$managerFormRoles item=roleOpt}
+									<label class="di-jmf-choice">
+										<input type="checkbox" name="roles[]" value="{$roleOpt|escape}">
+										<span>{$roleOpt|escape}</span>
+									</label>
+								{/foreach}
+							</div>
+						</div>
+
+						<div class="di-jmf-card">
+							<div class="di-jmf-label">Daftar pada Jurnal (boleh pilih lebih dari satu)</div>
+							<div class="di-jmf-choice-list">
+								{foreach from=$managerFormJournals item=jOpt}
+									<label class="di-jmf-choice">
+										<input type="checkbox" name="journals[]" value="{$jOpt|escape}">
+										<span>{$jOpt|escape}</span>
+									</label>
+								{/foreach}
+							</div>
+						</div>
+
+						<div class="di-jmf-card">
+							<label class="di-jmf-label" for="jmf_shortProfile">
+								Tuliskan Profil Singkat (contoh profil singkat bisa dilihat di
+								<a href="https://www.konsultan.denpasarinstitute.com" target="_blank" rel="noopener noreferrer">www.konsultan.denpasarinstitute.com</a>):
+							</label>
+							<textarea id="jmf_shortProfile" name="shortProfile" class="di-jmf-textarea" rows="3" placeholder="Jawaban Anda"></textarea>
+						</div>
+
+						<div class="di-jmf-card">
+							<label class="di-jmf-label" for="jmf_photoFile">Unggah Foto Setengah Badan untuk dimuat di web Jurnal Denpasar Institute (JPEG Max. 9 MB)</label>
+							<p class="di-jmf-help">Upload 1 file gambar yang didukung (JPEG/PNG/WEBP). Maks 9 MB.</p>
+							<label class="di-jmf-file-btn">
+								<i class="fas fa-upload"></i>
+								<span>Pilih Foto</span>
+								<input type="file" id="jmf_photoFile" name="photoFile" accept="image/jpeg,image/png,image/webp" onchange="updateJmfFileName(this, 'jmf_photoName')">
+							</label>
+							<span class="di-jmf-file-name" id="jmf_photoName">Belum ada file dipilih</span>
+						</div>
+
+						<div class="di-jmf-card">
+							<label class="di-jmf-label" for="jmf_orcid">ORCID ID</label>
+							<input type="text" id="jmf_orcid" name="orcidId" class="di-jmf-input di-jmf-input-md" placeholder="Jawaban Anda">
+						</div>
+
+						<div class="di-jmf-card">
+							<label class="di-jmf-label" for="jmf_sinta">SINTA ID</label>
+							<input type="text" id="jmf_sinta" name="sintaId" class="di-jmf-input di-jmf-input-md" placeholder="Jawaban Anda">
+						</div>
+
+						<div class="di-jmf-card">
+							<label class="di-jmf-label" for="jmf_scopus">SCOPUS ID</label>
+							<input type="text" id="jmf_scopus" name="scopusId" class="di-jmf-input di-jmf-input-md" placeholder="Jawaban Anda">
+						</div>
+
+						<div class="di-jmf-card">
+							<label class="di-jmf-label" for="jmf_scholar">Google Scholar ID</label>
+							<input type="text" id="jmf_scholar" name="scholarId" class="di-jmf-input di-jmf-input-md" placeholder="Jawaban Anda">
+						</div>
+
+						<div class="di-jmf-card">
+							<div class="di-jmf-label">
+								Saya bersedia menjadi anggota tim editors dan/atau reviewers. Foto &amp; Profil singkat diri saya boleh dicantumkan di website Denpasar Institute.
+								<span class="di-jmf-req">*</span>
+							</div>
+							<div class="di-jmf-choice-list">
+								<label class="di-jmf-choice">
+									<input type="radio" name="consentPublic" value="Ya" required>
+									<span>Ya</span>
+								</label>
+								<label class="di-jmf-choice">
+									<input type="radio" name="consentPublic" value="Tidak" required>
+									<span>Tidak</span>
+								</label>
+							</div>
+						</div>
+
+						<div class="di-jmf-card">
+							<div class="di-jmf-label">Unggah Surat Pernyataan</div>
+							<p class="di-jmf-help">
+								*template tersedia pada:
+								<a href="{$managerFormTemplateUrl|escape}" target="_blank" rel="noopener noreferrer">{$managerFormTemplateUrl|escape}</a><br>
+								Upload 1 file yang didukung (PDF, DOC, DOCX, JPG, PNG). Maks 10 MB.
+							</p>
+							<label class="di-jmf-file-btn">
+								<i class="fas fa-upload"></i>
+								<span>Pilih Surat Pernyataan</span>
+								<input type="file" id="jmf_statementFile" name="statementFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="updateJmfFileName(this, 'jmf_statementName')">
+							</label>
+							<span class="di-jmf-file-name" id="jmf_statementName">Belum ada file dipilih</span>
+						</div>
+
+						<div class="di-jmf-card">
+							<div class="di-jmf-label">Unggah CV</div>
+							<p class="di-jmf-help">Upload 1 file yang didukung (PDF, DOC, DOCX, JPG, PNG). Maks 10 MB.</p>
+							<label class="di-jmf-file-btn">
+								<i class="fas fa-upload"></i>
+								<span>Pilih CV</span>
+								<input type="file" id="jmf_cvFile" name="cvFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="updateJmfFileName(this, 'jmf_cvName')">
+							</label>
+							<span class="di-jmf-file-name" id="jmf_cvName">Belum ada file dipilih</span>
+						</div>
+
+						<div class="di-jmf-footer-actions">
+							<button type="submit" id="jmfSubmitBtn" class="di-jmf-btn-primary">
+								<i class="fas fa-paper-plane"></i> Kirim Pendaftaran
+							</button>
+							<button type="button" class="di-jmf-btn-clear" onclick="clearManagerApplicationForm()">
+								Kosongkan Formulir
+							</button>
+						</div>
+					</form>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -410,15 +589,10 @@
 
 	<!-- Interactive Client-side Script -->
 	<script>
-		var heroBackgrounds = [
-			'{$baseUrl}/public/site/images/hero-perfect.png',
-			'{$baseUrl}/public/site/images/hero-building-clean2.png',
-			'{$baseUrl}/public/site/images/hero-building-clean.png',
-			'{$baseUrl}/public/site/images/hero-bg2.png',
-			'{$baseUrl}/public/site/images/hero-bg.png',
-			'{$baseUrl}/public/site/images/hero-banner.jpg',
-			'{$baseUrl}/public/site/images/hero-banner-clean.png'
-		];
+		var heroBackgrounds = {$portalHeroImages|@json_encode};
+		if (!Array.isArray(heroBackgrounds) || !heroBackgrounds.length) {
+			heroBackgrounds = ['{$baseUrl}/public/site/images/hero-perfect.png'];
+		}
 		var lastHeroBackgroundIndex = -1;
 		var activeHeroBackgroundLayer = 0;
 		var heroBackgroundLayers = document.querySelectorAll('.di-hero-background');
@@ -443,7 +617,7 @@
 		}
 
 		setRandomHeroBackground();
-		if (!prefersReducedMotion) window.setInterval(setRandomHeroBackground, 5000);
+		if (heroBackgrounds.length > 1 && !prefersReducedMotion) window.setInterval(setRandomHeroBackground, 5000);
 
 		// Category & Search Filter
 		var currentCategory = 'all';
@@ -552,9 +726,8 @@
 			document.getElementById('daftar-jurnal').scrollIntoView({ behavior: 'smooth' });
 		}
 
-		// Konfigurasi URL Google Form Pengelola Jurnal (dari Backoffice Portal)
-		var GOOGLE_FORM_DIRECT_URL = {$portalConfig.googleFormUrl|@json_encode};
-		var GOOGLE_FORM_URL = GOOGLE_FORM_DIRECT_URL ? (GOOGLE_FORM_DIRECT_URL + (GOOGLE_FORM_DIRECT_URL.indexOf('?') === -1 ? '?embedded=true' : '&embedded=true')) : '';
+		// Endpoint form pendaftaran Pengelola Jurnal langsung di website
+		var MANAGER_FORM_SUBMIT_URL = '{url page="index" op="submitManagerForm"}';
 
 		function toggleMobileMenu() {
 			var menu = document.getElementById('diNavMenu');
@@ -637,24 +810,97 @@
 
 		function openGFormModal() {
 			var modal = document.getElementById('gformModal');
-			var body = document.getElementById('gformModalBody');
-			var infoMsg = {if $isEn}'If the form asks for Google Sign-In and does not appear here, click the button on the right.'{else}'Jika formulir meminta login Google dan tidak tampil di jendela ini, klik tombol di samping.'{/if};
-			var btnMsg = {if $isEn}'Open Form Directly'{else}'Buka Formulir Langsung'{/if};
-			body.innerHTML =
-				'<div style="padding:14px 18px 4px 18px;background:#f8fafc;">' +
-					'<img src="{$baseUrl}/public/site/images/form-header-banner.png" alt="Header Form Pengelola Jurnal Denpasar Institute" style="width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">' +
-				'</div>' +
-				'<iframe src="' + GOOGLE_FORM_URL + '" loading="lazy">Loading...</iframe>' +
-				'<div style="padding:10px 18px;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#64748b;flex-wrap:wrap;gap:8px;">' +
-					'<span><i class="fas fa-info-circle" style="color:#0b3b8c;"></i> ' + infoMsg + '</span>' +
-					'<a href="' + GOOGLE_FORM_DIRECT_URL + '" target="_blank" rel="noopener noreferrer" style="color:#0b3b8c;font-weight:600;text-decoration:none;"><i class="fas fa-external-link-alt"></i> ' + btnMsg + '</a>' +
-				'</div>';
-			modal.classList.add('open');
+			if (modal) modal.classList.add('open');
 		}
 
 		function closeGFormModal() {
 			var modal = document.getElementById('gformModal');
 			if (modal) modal.classList.remove('open');
+		}
+
+		function updateJmfFileName(input, labelId) {
+			var lbl = document.getElementById(labelId);
+			if (!lbl) return;
+			if (input.files && input.files.length > 0) {
+				lbl.textContent = input.files[0].name;
+			} else {
+				lbl.textContent = 'Belum ada file dipilih';
+			}
+		}
+
+		function clearManagerApplicationForm() {
+			var form = document.getElementById('journalManagerForm');
+			if (form) form.reset();
+			['jmf_photoName', 'jmf_statementName', 'jmf_cvName'].forEach(function(id) {
+				var el = document.getElementById(id);
+				if (el) el.textContent = 'Belum ada file dipilih';
+			});
+			var errBox = document.getElementById('jmfAlertError');
+			if (errBox) {
+				errBox.style.display = 'none';
+				errBox.innerHTML = '';
+			}
+		}
+
+		function resetJmfSuccess() {
+			clearManagerApplicationForm();
+			var form = document.getElementById('journalManagerForm');
+			var okBox = document.getElementById('jmfSuccessView');
+			if (okBox) okBox.style.display = 'none';
+			if (form) form.style.display = 'flex';
+		}
+
+		function submitManagerApplication(e) {
+			if (e) e.preventDefault();
+			var form = document.getElementById('journalManagerForm');
+			var btn = document.getElementById('jmfSubmitBtn');
+			var errBox = document.getElementById('jmfAlertError');
+			var okBox = document.getElementById('jmfSuccessView');
+			var okMsg = document.getElementById('jmfSuccessMsg');
+			var bodyWrap = document.getElementById('gformModalBody');
+			if (!form || !btn) return false;
+
+			errBox.style.display = 'none';
+			errBox.innerHTML = '';
+			btn.disabled = true;
+			var origBtnHtml = btn.innerHTML;
+			btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+
+			fetch(MANAGER_FORM_SUBMIT_URL, {
+				method: 'POST',
+				body: new FormData(form),
+				credentials: 'same-origin'
+			})
+			.then(function(res) { return res.json(); })
+			.then(function(data) {
+				btn.disabled = false;
+				btn.innerHTML = origBtnHtml;
+				if (data && data.status) {
+					form.style.display = 'none';
+					if (okMsg && data.content && data.content.message) {
+						okMsg.textContent = data.content.message;
+					}
+					if (okBox) okBox.style.display = 'block';
+					if (bodyWrap) bodyWrap.scrollTop = 0;
+				} else {
+					var errs = (data && data.content && Array.isArray(data.content.errors))
+						? data.content.errors
+						: ['Gagal mengirim formulir. Pastikan isian wajib sudah lengkap.'];
+					errBox.innerHTML = '<strong><i class="fas fa-exclamation-triangle"></i> Periksa isian berikut:</strong><ul>' +
+						errs.map(function(msg) { return '<li>' + String(msg).replace(/</g, '&lt;') + '</li>'; }).join('') +
+						'</ul>';
+					errBox.style.display = 'block';
+					if (bodyWrap) bodyWrap.scrollTop = 0;
+				}
+			})
+			.catch(function() {
+				btn.disabled = false;
+				btn.innerHTML = origBtnHtml;
+				errBox.textContent = 'Terjadi gangguan koneksi saat mengirim data. Silakan coba lagi.';
+				errBox.style.display = 'block';
+				if (bodyWrap) bodyWrap.scrollTop = 0;
+			});
+			return false;
 		}
 
 		function applyThemeIcon(theme) {

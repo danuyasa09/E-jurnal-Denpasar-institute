@@ -21,6 +21,7 @@ use APP\core\Application;
 use APP\facades\Repo;
 use APP\file\PublicFileManager;
 use APP\handler\Handler;
+use APP\site\JournalManagerApplication;
 use APP\site\PortalSettings;
 use APP\template\TemplateManager;
 use Illuminate\Support\Facades\DB;
@@ -799,8 +800,28 @@ class AdminHandler extends Handler
             if (!$request->checkCSRF()) {
                 return new JSONMessage(false);
             }
-            PortalSettings::saveConfig($_POST, $validJournalIds);
-            $request->redirect(null, 'admin', 'portalSettings', null, ['saved' => 1]);
+            $managerAppAction = trim((string) ($_POST['managerAppAction'] ?? ''));
+            if ($managerAppAction === 'status') {
+                JournalManagerApplication::updateStatus(
+                    (int) ($_POST['applicationId'] ?? 0),
+                    trim((string) ($_POST['status'] ?? 'pending'))
+                );
+                $request->redirect(null, 'admin', 'portalSettings', null, ['appSaved' => 1]);
+                return;
+            }
+            if ($managerAppAction === 'delete') {
+                JournalManagerApplication::deleteById((int) ($_POST['applicationId'] ?? 0));
+                $request->redirect(null, 'admin', 'portalSettings', null, ['appSaved' => 1]);
+                return;
+            }
+
+            $uploadErrors = [];
+            PortalSettings::saveConfig($_POST, $validJournalIds, $_FILES, $uploadErrors);
+            $redirectParams = ['saved' => 1];
+            if (!empty($uploadErrors)) {
+                $redirectParams['uploadErr'] = implode(' ', $uploadErrors);
+            }
+            $request->redirect(null, 'admin', 'portalSettings', null, $redirectParams);
             return;
         }
 
@@ -829,17 +850,25 @@ class AdminHandler extends Handler
 
         $templateMgr->addStyleSheet(
             'portalBackoffice',
-            $request->getBaseUrl() . '/public/site/portal-backoffice.css?v=1.0.0',
+            $request->getBaseUrl() . '/public/site/portal-backoffice.css?v=1.2.0',
             ['contexts' => ['backend'], 'priority' => TemplateManager::STYLE_SEQUENCE_LAST]
         );
+
+        $portalConfig = PortalSettings::getConfig();
 
         $templateMgr->assign([
             'breadcrumbs' => $breadcrumbs,
             'pageTitle' => 'Backoffice Halaman Utama Portal',
-            'portalConfig' => PortalSettings::getConfig(),
+            'portalConfig' => $portalConfig,
+            'portalHeroImageItems' => PortalSettings::buildHeroImageItems($portalConfig, $request->getBaseUrl()),
+            'portalBaseUrl' => $request->getBaseUrl(),
             'portalJournals' => $journalRows,
             'portalCategories' => PortalSettings::getCategoryOptions(),
+            'managerApplications' => JournalManagerApplication::listAll($request->getBaseUrl()),
+            'managerAppStatusOptions' => JournalManagerApplication::STATUS_OPTIONS,
             'portalSaved' => (bool) $request->getUserVar('saved'),
+            'portalAppSaved' => (bool) $request->getUserVar('appSaved'),
+            'portalUploadErr' => trim((string) $request->getUserVar('uploadErr')),
             'portalPreviewUrl' => $router->url($request, Application::SITE_CONTEXT_PATH, 'index'),
             'adminIndexUrl' => $router->url($request, Application::SITE_CONTEXT_PATH, 'admin'),
         ]);

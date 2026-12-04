@@ -19,5 +19,6 @@
 
 switch ($op) {
     case 'index':
+    case 'submitManagerForm':
         return new APP\pages\index\IndexHandler();
 }

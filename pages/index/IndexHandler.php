@@ -21,10 +21,12 @@ use APP\facades\Repo;
 use APP\journal\JournalDAO;
 use APP\observers\events\UsageEvent;
 use APP\pages\issue\IssueHandler;
+use APP\site\JournalManagerApplication;
 use APP\site\PortalSettings;
 use APP\template\TemplateManager;
 use Illuminate\Support\Facades\DB;
 use PKP\config\Config;
+use PKP\core\JSONMessage;
 use PKP\db\DAORegistry;
 use PKP\facades\Locale;
 use PKP\pages\index\PKPIndexHandler;
@@ -113,6 +115,7 @@ class IndexHandler extends PKPIndexHandler
                 'journalFilesPath' => $journalFilesPath,
                 'journals' => $journals,
                 'portalConfig' => $portalConfig,
+                'portalHeroImages' => PortalSettings::resolveHeroImageUrls($portalConfig, $request->getBaseUrl()),
                 'portalFeaturedJournals' => PortalSettings::resolveFeaturedJournals(
                     $journals,
                     $portalConfig['featuredJournalIds'] ?? [],
@@ -123,11 +126,41 @@ class IndexHandler extends PKPIndexHandler
                 'portalJournalThumbs' => $journalThumbs,
                 'portalJournalDescs' => $journalDescs,
                 'portalTeamMembers' => $this->getPortalTeamMembers($journals, Locale::getLocale()),
+                'portalCsrfToken' => $request->getSession()->token(),
+                'managerFormRoles' => JournalManagerApplication::ROLE_OPTIONS,
+                'managerFormJournals' => JournalManagerApplication::JOURNAL_OPTIONS,
+                'managerFormTemplateUrl' => JournalManagerApplication::STATEMENT_TEMPLATE_URL,
                 'site' => $site,
             ]);
-            $templateMgr->setCacheability(TemplateManager::CACHEABILITY_PUBLIC);
+            $templateMgr->setCacheability(TemplateManager::CACHEABILITY_NO_STORE);
             $templateMgr->display('frontend/pages/indexSite.tpl');
         }
+    }
+
+    /**
+     * Handle native Journal Manager (Editor & Reviewer) application form submissions.
+     *
+     * @param array $args
+     * @param \APP\core\Request $request
+     */
+    public function submitManagerForm($args, $request): JSONMessage
+    {
+        if (!$request->isPost()) {
+            return new JSONMessage(false, ['errors' => ['Metode permintaan tidak valid.']]);
+        }
+        if (!$request->checkCSRF()) {
+            return new JSONMessage(false, ['errors' => ['Sesi keamanan tidak valid. Muat ulang halaman lalu coba lagi.']]);
+        }
+
+        $result = JournalManagerApplication::submitFromRequest($_POST, $_FILES);
+        if (!$result['ok']) {
+            return new JSONMessage(false, ['errors' => $result['errors'] ?? ['Gagal menyimpan formulir.']]);
+        }
+
+        return new JSONMessage(true, [
+            'applicationId' => $result['id'],
+            'message' => 'Pendaftaran Pengelola Jurnal berhasil dikirim dan tersimpan di Backoffice.',
+        ]);
     }
 
     /**

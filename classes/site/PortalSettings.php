@@ -58,6 +58,15 @@ class PortalSettings
             'heroSubtitle_en' => 'Official Scientific Journal & Academic Publication Portal of Denpasar Institute',
             'heroNote_id' => 'Dikelola oleh akademisi, peneliti, dan mahasiswa seluruh Indonesia.',
             'heroNote_en' => 'Managed by academics, researchers, and students across Indonesia.',
+            'heroImages' => [
+                'public/site/images/hero-perfect.png',
+                'public/site/images/hero-building-clean2.png',
+                'public/site/images/hero-building-clean.png',
+                'public/site/images/hero-bg2.png',
+                'public/site/images/hero-bg.png',
+                'public/site/images/hero-banner.jpg',
+                'public/site/images/hero-banner-clean.png',
+            ],
             'showTeamSection' => true,
             'teamTitle_id' => 'Dewan Editor & Reviewer',
             'teamTitle_en' => 'Editorial Board & Reviewers',
@@ -122,15 +131,27 @@ class PortalSettings
             $merged['featuredJournalIds'] = array_values(array_unique(array_map('intval', $decoded['featuredJournalIds'])));
         }
 
+        if (isset($decoded['heroImages']) && is_array($decoded['heroImages'])) {
+            $cleanImages = [];
+            foreach ($decoded['heroImages'] as $img) {
+                $sanitized = self::sanitizeImagePath((string) $img);
+                if ($sanitized !== '' && !in_array($sanitized, $cleanImages, true)) {
+                    $cleanImages[] = $sanitized;
+                }
+            }
+            $merged['heroImages'] = !empty($cleanImages) ? $cleanImages : $defaults['heroImages'];
+        }
+
         return $merged;
     }
 
     /**
-     * Validate, sanitize, persist settings to site_settings, and clear portal template cache.
+     * Validate, sanitize, persist settings (including hero images) to site_settings, and clear portal cache.
      *
      * @param int[] $validJournalIds
+     * @param string[] $uploadErrors
      */
-    public static function saveConfig(array $postData, array $validJournalIds): array
+    public static function saveConfig(array $postData, array $validJournalIds, array $files = [], array &$uploadErrors = []): array
     {
         $defaults = self::getDefaults();
         $allowedCategories = array_keys(self::getCategoryOptions());
@@ -167,6 +188,49 @@ class PortalSettings
             $year = $defaults['copyrightYear'];
         }
 
+        if (!empty($postData['resetHeroImages'])) {
+            $heroImages = $defaults['heroImages'];
+        } else {
+            $heroImages = [];
+            $existingRaw = is_array($postData['heroImages'] ?? null) ? $postData['heroImages'] : [];
+            $replaceFiles = self::normalizeFilesArray($files['heroImageReplace'] ?? null);
+
+            foreach ($existingRaw as $slotKey => $rawPath) {
+                $chosenPath = '';
+                if (isset($replaceFiles[$slotKey]) && (int) ($replaceFiles[$slotKey]['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+                    $uploaded = self::processHeroImageUpload($replaceFiles[$slotKey], $uploadErrors);
+                    if ($uploaded !== null) {
+                        $chosenPath = $uploaded;
+                    }
+                }
+                if ($chosenPath === '') {
+                    $chosenPath = self::sanitizeImagePath((string) $rawPath);
+                }
+                if ($chosenPath !== '' && !in_array($chosenPath, $heroImages, true)) {
+                    $heroImages[] = $chosenPath;
+                }
+            }
+
+            $extraUrl = self::sanitizeImagePath((string) ($postData['heroImageUrlExtra'] ?? ''));
+            if ($extraUrl !== '' && !in_array($extraUrl, $heroImages, true)) {
+                $heroImages[] = $extraUrl;
+            }
+
+            foreach (self::normalizeFilesArray($files['heroImageUpload'] ?? null) as $fileEntry) {
+                if ((int) ($fileEntry['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+                    continue;
+                }
+                $uploaded = self::processHeroImageUpload($fileEntry, $uploadErrors);
+                if ($uploaded !== null && !in_array($uploaded, $heroImages, true)) {
+                    $heroImages[] = $uploaded;
+                }
+            }
+
+            if (empty($heroImages)) {
+                $heroImages = $defaults['heroImages'];
+            }
+        }
+
         $config = [
             'locationText' => $cleanText('locationText', 120) ?: $defaults['locationText'],
             'contactEmail' => filter_var(trim((string) ($postData['contactEmail'] ?? '')), FILTER_VALIDATE_EMAIL) ?: $defaults['contactEmail'],
@@ -187,6 +251,7 @@ class PortalSettings
             'heroSubtitle_en' => $cleanText('heroSubtitle_en', 260) ?: $defaults['heroSubtitle_en'],
             'heroNote_id' => $cleanText('heroNote_id', 260) ?: $defaults['heroNote_id'],
             'heroNote_en' => $cleanText('heroNote_en', 260) ?: $defaults['heroNote_en'],
+            'heroImages' => $heroImages,
             'showTeamSection' => !empty($postData['showTeamSection']),
             'teamTitle_id' => $cleanText('teamTitle_id', 120) ?: $defaults['teamTitle_id'],
             'teamTitle_en' => $cleanText('teamTitle_en', 120) ?: $defaults['teamTitle_en'],
@@ -350,5 +415,171 @@ class PortalSettings
         }
         $scheme = strtolower((string) parse_url($validated, PHP_URL_SCHEME));
         return in_array($scheme, ['http', 'https'], true) ? $validated : $fallback;
+    }
+
+    /**
+     * Build previewable hero image URLs for the frontend portal homepage.
+     *
+     * @return string[]
+     */
+    public static function resolveHeroImageUrls(array $config, string $baseUrl): array
+    {
+        return array_map(fn (array $item): string => $item['previewUrl'], self::buildHeroImageItems($config, $baseUrl));
+    }
+
+    /**
+     * Build stored raw value + resolved preview URL pairs for the Backoffice editor.
+     *
+     * @return array<int, array{raw: string, previewUrl: string}>
+     */
+    public static function buildHeroImageItems(array $config, string $baseUrl): array
+    {
+        $defaults = self::getDefaults()['heroImages'];
+        $rawList = is_array($config['heroImages'] ?? null) && !empty($config['heroImages'])
+            ? $config['heroImages']
+            : $defaults;
+
+        $normalizedBase = rtrim($baseUrl, '/');
+        $items = [];
+        foreach ($rawList as $raw) {
+            $clean = self::sanitizeImagePath((string) $raw);
+            if ($clean === '') {
+                continue;
+            }
+            if (preg_match('#^https?://#i', $clean)) {
+                $preview = $clean;
+            } elseif (str_starts_with($clean, '/')) {
+                $preview = $clean;
+            } else {
+                $preview = $normalizedBase . '/' . ltrim($clean, '/');
+            }
+            $items[] = [
+                'raw' => $clean,
+                'previewUrl' => $preview,
+            ];
+        }
+
+        if (empty($items)) {
+            foreach ($defaults as $def) {
+                $items[] = [
+                    'raw' => $def,
+                    'previewUrl' => $normalizedBase . '/' . ltrim($def, '/'),
+                ];
+            }
+        }
+
+        return $items;
+    }
+
+    /**
+     * Sanitize a hero background image URL or relative public path.
+     */
+    private static function sanitizeImagePath(string $raw): string
+    {
+        $trimmed = str_replace('\\', '/', trim($raw));
+        if ($trimmed === '' || str_contains($trimmed, "\0") || str_contains($trimmed, '..')) {
+            return '';
+        }
+        if (preg_match('#^https?://#i', $trimmed)) {
+            $validated = filter_var($trimmed, FILTER_VALIDATE_URL);
+            return $validated !== false ? $validated : '';
+        }
+        if (str_starts_with($trimmed, '/')) {
+            return preg_match('#^/[A-Za-z0-9_./~%-]+$#', $trimmed) ? $trimmed : '';
+        }
+        $cleanRel = ltrim($trimmed, './');
+        if (str_starts_with($cleanRel, 'public/') && preg_match('#^public/[A-Za-z0-9_./~%-]+$#', $cleanRel)) {
+            return $cleanRel;
+        }
+        return '';
+    }
+
+    /**
+     * Normalize single/multi-field $_FILES entry into [key => fileEntry].
+     *
+     * @return array<int|string, array<string, mixed>>
+     */
+    private static function normalizeFilesArray(?array $group): array
+    {
+        if (!is_array($group) || !isset($group['name'])) {
+            return [];
+        }
+        if (!is_array($group['name'])) {
+            return [$group];
+        }
+        $out = [];
+        foreach ($group['name'] as $k => $name) {
+            $out[$k] = [
+                'name' => $name,
+                'type' => $group['type'][$k] ?? '',
+                'tmp_name' => $group['tmp_name'][$k] ?? '',
+                'error' => $group['error'][$k] ?? UPLOAD_ERR_NO_FILE,
+                'size' => $group['size'][$k] ?? 0,
+            ];
+        }
+        return $out;
+    }
+
+    /**
+     * Validate and move an uploaded hero image into public/site/images/hero/.
+     *
+     * @param string[] $errors
+     */
+    private static function processHeroImageUpload(array $fileEntry, array &$errors): ?string
+    {
+        $name = (string) ($fileEntry['name'] ?? 'file');
+        $errCode = (int) ($fileEntry['error'] ?? UPLOAD_ERR_NO_FILE);
+        if ($errCode === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+        if ($errCode !== UPLOAD_ERR_OK) {
+            $errors[] = "Upload '$name' gagal (kode $errCode).";
+            return null;
+        }
+
+        $size = (int) ($fileEntry['size'] ?? 0);
+        if ($size <= 0 || $size > 5 * 1024 * 1024) {
+            $errors[] = "Ukuran gambar '$name' harus antara 1B hingga 5MB.";
+            return null;
+        }
+
+        $tmpPath = (string) ($fileEntry['tmp_name'] ?? '');
+        if ($tmpPath === '' || !is_uploaded_file($tmpPath)) {
+            $errors[] = "File upload '$name' tidak valid.";
+            return null;
+        }
+
+        $imgInfo = @getimagesize($tmpPath);
+        $extMap = [
+            IMAGETYPE_JPEG => 'jpg',
+            IMAGETYPE_PNG => 'png',
+            IMAGETYPE_GIF => 'gif',
+            IMAGETYPE_WEBP => 'webp',
+        ];
+        if (!is_array($imgInfo) || !isset($extMap[$imgInfo[2]])) {
+            $errors[] = "File '$name' bukan gambar valid (JPG, PNG, WEBP, atau GIF).";
+            return null;
+        }
+
+        $targetDir = dirname(__DIR__, 2) . '/public/site/images/hero';
+        if (!is_dir($targetDir) && !@mkdir($targetDir, 0755, true)) {
+            $errors[] = 'Gagal membuat direktori penyimpanan public/site/images/hero.';
+            return null;
+        }
+
+        try {
+            $rand = bin2hex(random_bytes(4));
+        } catch (\Throwable $e) {
+            $rand = substr(md5((string) microtime(true)), 0, 8);
+        }
+        $filename = 'hero-' . date('Ymd-His') . '-' . $rand . '.' . $extMap[$imgInfo[2]];
+        $destPath = $targetDir . '/' . $filename;
+
+        if (!@move_uploaded_file($tmpPath, $destPath)) {
+            $errors[] = "Gagal menyimpan file '$name' ke server.";
+            return null;
+        }
+
+        return 'public/site/images/hero/' . $filename;
     }
 }
