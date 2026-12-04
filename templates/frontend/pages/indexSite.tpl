@@ -75,24 +75,20 @@
 			<ul class="di-nav-menu" id="diNavMenu">
 				<li class="di-nav-item active"><a href="{$baseUrl}" onclick="scrollToPortalSection('beranda'); return false;">{if $isEn}Home{else}Beranda{/if}</a></li>
 				<li class="di-nav-item"><a href="#daftar-jurnal" onclick="scrollToPortalSection('daftar-jurnal'); return false;">{if $isEn}Journals{else}Daftar Jurnal{/if}</a></li>
-				{if $portalConfig.showProceedingLink}
-					<li class="di-nav-item">
-						{if $portalConfig.proceedingUrl}
-							<a href="{$portalConfig.proceedingUrl|escape}">{$portalConfig.proceedingLabel|default:'Prosiding'|escape}</a>
-						{else}
-							<a href="#daftar-jurnal" onclick="scrollToPortalSection('daftar-jurnal'); return false;">{$portalConfig.proceedingLabel|default:'Prosiding'|escape}</a>
-						{/if}
-					</li>
-				{/if}
-				{if $portalConfig.showBookChapterLink}
-					<li class="di-nav-item">
-						{if $portalConfig.bookChapterUrl}
-							<a href="{$portalConfig.bookChapterUrl|escape}">{$portalConfig.bookChapterLabel|default:'Book Chapter'|escape}</a>
-						{else}
-							<a href="#daftar-jurnal" onclick="scrollToPortalSection('daftar-jurnal'); return false;">{$portalConfig.bookChapterLabel|default:'Book Chapter'|escape}</a>
-						{/if}
-					</li>
-				{/if}
+				<li class="di-nav-item">
+					{if $portalConfig.proceedingUrl}
+						<a href="{$portalConfig.proceedingUrl|escape}">Croshiding</a>
+					{else}
+						<a href="#daftar-jurnal" onclick="scrollToPortalSection('daftar-jurnal'); return false;">Croshiding</a>
+					{/if}
+				</li>
+				<li class="di-nav-item">
+					{if $portalConfig.bookChapterUrl}
+						<a href="{$portalConfig.bookChapterUrl|escape}">Book Chapter</a>
+					{else}
+						<a href="#daftar-jurnal" onclick="scrollToPortalSection('daftar-jurnal'); return false;">Book Chapter</a>
+					{/if}
+				</li>
 				{if $portalConfig.showTeamSection}
 					<li class="di-nav-item di-nav-dropdown" id="navManajemen">
 						<a href="javascript:void(0);" onclick="toggleNavDropdown(event);" aria-haspopup="true" aria-expanded="false" style="display: inline-flex; align-items: center; gap: 5px;">
