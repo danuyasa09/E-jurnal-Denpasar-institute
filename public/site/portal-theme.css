@@ -166,7 +166,7 @@ a {
   justify-content: space-between;
   align-items: center;
   height: 74px;
-  gap: 16px;
+  gap: 24px;
   position: relative;
 }
 
@@ -205,7 +205,9 @@ a {
 .di-nav-menu {
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
+  flex: 1 1 auto;
+  gap: clamp(12px, 1.1vw, 20px);
   list-style: none;
 }
 
@@ -1606,11 +1608,14 @@ a {
    RESPONSIVE DESIGN
    ========================================== */
 @media (max-width: 1180px) {
+  .di-navbar-inner {
+    gap: 16px;
+  }
   .di-nav-menu {
-    gap: 14px;
+    gap: 12px;
   }
   .di-nav-item a {
-    font-size: 13px;
+    font-size: 12.5px;
   }
   .di-journals-grid {
     grid-template-columns: repeat(3, 1fr);

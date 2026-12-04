@@ -23,7 +23,7 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 	
 	<!-- Custom Portal Stylesheet -->
-	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=2.7.0" type="text/css">
+	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=2.8.0" type="text/css">
 	<script>
 		(function() {
 			var savedTheme = localStorage.getItem('di_theme');

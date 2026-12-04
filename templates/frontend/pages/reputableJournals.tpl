@@ -10,7 +10,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=2.6.0" type="text/css">
+	<link rel="stylesheet" href="{$baseUrl}/public/site/portal-theme.css?v=2.8.0" type="text/css">
 	<style>
 		.di-reputable-page { min-height: 70vh; padding: 42px 0 64px; background: var(--di-bg); }
 		.di-reputable-heading { margin-bottom: 28px; }
