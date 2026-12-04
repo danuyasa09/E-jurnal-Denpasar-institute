@@ -19,6 +19,7 @@
 		.di-reputable-search { width: min(100%, 520px); margin-bottom: 24px; }
 		.di-reputable-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 		.di-reputable-card { display: flex; gap: 16px; min-width: 0; padding: 18px; border: 1px solid var(--di-border); border-radius: 16px; background: var(--di-white); box-shadow: 0 8px 22px rgba(15, 40, 80, .06); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+		.di-reputable-card[hidden] { display: none !important; }
 		.di-reputable-card:hover { transform: translateY(-3px); border-color: var(--di-blue-border); box-shadow: 0 14px 28px rgba(15, 40, 80, .1); }
 		.di-reputable-cover { flex: 0 0 96px; width: 96px; height: 140px; overflow: hidden; border: 1px solid var(--di-border); border-radius: 8px; background: var(--di-bg); box-shadow: 0 3px 8px rgba(15, 40, 80, .1); }
 		.di-reputable-cover img { width: 100%; height: 100%; object-fit: cover; }
@@ -176,9 +177,14 @@
 		if (initialThemeIcon && document.documentElement.getAttribute('data-theme') === 'dark') initialThemeIcon.className = 'fas fa-sun';
 		var search = document.getElementById('reputableSearch');
 		var cards = Array.prototype.slice.call(document.querySelectorAll('.di-reputable-card'));
+		function normalizeSearchText(value) {
+			return String(value || '').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+		}
 		if (search) search.addEventListener('input', function() {
-			var query = search.value.trim().toLowerCase();
-			cards.forEach(function(card) { card.hidden = card.getAttribute('data-search').indexOf(query) === -1; });
+			var query = normalizeSearchText(search.value.trim());
+			cards.forEach(function(card) {
+				card.hidden = normalizeSearchText(card.getAttribute('data-search')).indexOf(query) === -1;
+			});
 		});
 		var navbar = document.querySelector('.di-navbar');
 		window.addEventListener('scroll', function() { if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
