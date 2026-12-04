@@ -334,7 +334,35 @@
 					</div>
 
 					<div class="di-jmf-intro-card">
-						<h4>Formulir Pendaftaran Pengelola Jurnal Denpasar Institute</h4>
+						<h4>FORM PENGELOLA JURNAL</h4>
+						<div class="di-jmf-intro-body">
+							<p>Jurnal ilmiah terbitan Denpasar Institute dikelola oleh <em>journal managers</em>, <em>editors</em>, <em>reviewers</em> dan staf admin dengan latar keilmuan sesuai <em>journal scope</em>. Ini dilakukan untuk menjaga mutu dan profesionalisme terbitan jurnal agar sesuai dengan aturan dan standar etika kepenulisan dan bebas dari konflik kepentingan.</p>
+							<p>Kami menyampaikan terima kasih banyak atas kesediaan dan kepercayaan Bapak/Ibu yang bergabung bersama kami untuk mengelola jurnal ilmiah terbitan Denpasar Institute, Lembaga Riset &amp; Pengembangan SDM.</p>
+							<p>Kami memberi kesempatan kepada calon <em>editors</em> dan <em>reviewers</em> yang sesuai dengan bidang ilmu dan skup jurnal untuk bergabung di Jurnal Ilmiah Denpasar Institute.</p>
+							<p class="di-jmf-intro-sub">Denpasar Institute memberikan <em>benefits</em> kepada <em>editors</em> dan <em>reviewers</em> berupa:</p>
+							<ul class="di-jmf-benefits">
+								<li>- SK Editor dan/atau Reviewer</li>
+								<li>- Sertifikat Editors dan/atau Reviewers</li>
+								<li>- Jejaring Periset berlatar Akademisi dan Praktisi</li>
+								<li>- Ruang Ekspresi dan Kreatifitas Ilmiah</li>
+							</ul>
+							<p class="di-jmf-intro-sub">Berikut daftar jurnal yang dikelola via OJS Denpasar Institute:</p>
+							<ul class="di-jmf-journal-bullets">
+								<li>Jurnal SDM dan Ekonomi Terapan (JSET)</li>
+								<li>Jurnal Pendidikan dan Teknologi Pembelajaran (JPTP)</li>
+								<li>Jurnal Sains Ekonomi dan Akutansi (JSEA)</li>
+								<li>Jurnal Sains Pariwisata dan Perhotelan (JSPP)</li>
+								<li>Jurnal Neraca Keadilan (JNK)</li>
+								<li>Jurnal Aplikasi dan Inovasi IPTEK (JASINTEK)</li>
+								<li>Jurnal Sains Data dan Kecerdasan Artifisial (JSDKA)</li>
+								<li>Jurnal Komputasi Terapan dan Sistem Aplikasi (JKTSA)</li>
+								<li>Journal of Health Promotion and Service Management (JHPSM)</li>
+								<li>Journal of Creative Design and Digital Communication (JCDDC)</li>
+								<li>International Journal of Linguistics and Discourse Analytics (IJOLIDA)</li>
+								<li>International Journal of Art and Socio-Cultural Studies (IJAS)</li>
+							</ul>
+							<p class="di-jmf-closing">Salam literasi ilmiah dan berjejaring riset</p>
+						</div>
 						<p class="di-jmf-req-note"><span class="di-jmf-req">*</span> Menunjukkan pertanyaan yang wajib diisi</p>
 					</div>
 
